@@ -374,7 +374,7 @@ function renderList() {
   kids.push(el('section', { class: 'group gcheat' },
     el('h3', { text: 'Шпаргалка' }),
     el('p', { class: 'note', text: 'Дрібні правила поза темами: правопис, прийменники і списки дієслів з V-ing та to + V.' }),
-    RULE_GROUPS.map((g) => el('div', { class: 'gcheatg' }, el('p', { class: 'gcheath', text: g.t }), el('div', { class: 'folds' }, RULES.filter((r) => r.g === g.id).map(foldBlock))))
+    RULE_GROUPS.map((g) => el('div', { class: 'gcheatg' }, el('p', { class: 'gcheath', text: g.t }), g.pdf ? pdfLink(g.pdf) : null, el('div', { class: 'folds' }, RULES.filter((r) => r.g === g.id).map(foldBlock))))
   ));
   return kids;
 }
@@ -528,6 +528,10 @@ function ruleBlock(p) {
   return box;
 }
 
+function pdfLink(url) {
+  return el('a', { class: 'btn gpdf', href: url, target: '_blank', rel: 'noopener', text: 'Відкрити PDF-шпаргалку' });
+}
+
 function foldBlock(r) {
   return el('details', { class: 'fold' },
     el('summary', null, el('span', { class: 'fw', text: r.t })),
@@ -586,6 +590,7 @@ function renderTopic() {
       vis.f.map((r) => el('div', { class: 'gfr' }, el('span', { class: 'gfl', text: r[0] }), el('span', { class: 'gfx', lang: 'en' }, formula(r[1])))),
       el('p', { class: 'gfleg' }, el('span', { class: 'fk fk-s', text: 'хто' }), el('span', { class: 'fk fk-a', text: 'допоміжне' }), el('span', { class: 'fk fk-m', text: 'дієслово' }), el('span', { class: 'fk fk-w', text: 'маркер' }))
     )) : null,
+    t.pdf ? pdfLink(t.pdf) : null,
     el('section', { class: 'group' }, el('h3', { text: 'Пояснення' }), el('div', { class: 'box gbox' }, t.rule.map(ruleBlock))),
     el('section', { class: 'group' }, el('h3', { text: 'Приклади' }), el('ul', { class: 'box gex' }, t.ex.map((e) => el('li', null, el('span', { class: 'gen', lang: 'en', text: e[0] }), el('span', { class: 'guk', text: e[1] }))))),
     el('section', { class: 'group' }, el('h3', { text: 'Типові помилки' }), el('ul', { class: 'box gerr' }, t.err.map((e) => el('li', null, el('s', { lang: 'en', text: e[0] }), el('span', { lang: 'en', text: e[1] }))))),

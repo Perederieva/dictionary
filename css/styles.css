@@ -733,3 +733,5 @@ button.cell { cursor: pointer; }
 .trow:first-child { border-top: 0; }
 .tr-h { font-weight: 600; font-size: .9375rem; color: var(--accent); }
 .tr-l { font-size: .9375rem; line-height: 1.45; }
+
+.gpdf { display: flex; align-items: center; justify-content: center; min-height: 48px; text-decoration: none; }
