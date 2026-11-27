@@ -9,6 +9,7 @@ let MORE = {};
 let VIS = {};
 let RULES = [];
 let RULE_GROUPS = [];
+let TIPS = {};
 let loading = null;
 
 export function loadGram() {
@@ -22,6 +23,7 @@ export function loadGram() {
       TOPICS = d.topics || [];
       MORE = d.more || {};
       VIS = d.vis || {};
+      TIPS = d.tips || {};
       RULES = (d.cheat && d.cheat.rules) || [];
       RULE_GROUPS = (d.cheat && d.cheat.groups) || [];
     }).catch((e) => {
@@ -525,6 +527,17 @@ function ruleBlock(p) {
   return box;
 }
 
+function tipsBlock(list) {
+  return el('section', { class: 'group' }, el('h3', { text: 'Tips' }), el('div', { class: 'folds' }, list.map((f) => el('details', { class: 'fold' },
+    el('summary', null, el('span', { class: 'fw', text: f.t })),
+    (f.p || []).map((x) => el('p', { class: 'ft' }, rich(x))),
+    f.rows && f.rows.length ? el('ul', { class: 'trows' }, f.rows.map((r) => el('li', { class: 'trow' },
+      el('b', { class: 'tr-h', lang: 'en', text: r[0] }),
+      r.slice(1).map((c) => el('span', { class: 'tr-l' }, rich(c)))
+    ))) : null
+  ))));
+}
+
 function renderTopic() {
   const t = topicOf(topicId);
   if (!t) {
@@ -565,6 +578,7 @@ function renderTopic() {
     el('section', { class: 'group' }, el('h3', { text: 'Пояснення' }), el('div', { class: 'box gbox' }, t.rule.map(ruleBlock))),
     el('section', { class: 'group' }, el('h3', { text: 'Приклади' }), el('ul', { class: 'box gex' }, t.ex.map((e) => el('li', null, el('span', { class: 'gen', lang: 'en', text: e[0] }), el('span', { class: 'guk', text: e[1] }))))),
     el('section', { class: 'group' }, el('h3', { text: 'Типові помилки' }), el('ul', { class: 'box gerr' }, t.err.map((e) => el('li', null, el('s', { lang: 'en', text: e[0] }), el('span', { lang: 'en', text: e[1] }))))),
+    TIPS[t.id] ? tipsBlock(TIPS[t.id]) : null,
     vis && vis.chk ? el('section', { class: 'group' }, el('h3', { text: 'Перевір себе' }), checkBlock(vis.chk)) : null,
     el('div', { class: 'gstart' }, go, aiBtn, aiNote ? el('p', { class: 'aistatus ai-only' }, el('span', { class: 'aitext err', text: aiNote })) : null, el('p', { class: 'note', text: info }))
   ];

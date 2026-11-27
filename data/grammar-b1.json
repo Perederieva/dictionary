@@ -7784,5 +7784,285 @@
     ]
    }
   ]
+ },
+ "tips": {
+  "gerinf": [
+   {
+    "t": "Швидкий алгоритм",
+    "p": [
+     "Після прийменника → V-ing. Після want / decide / hope / plan → to + V. Після enjoy / avoid / finish / suggest → V-ing.",
+     "Для remember, forget, stop, try і regret перевіряй значення: від форми залежить, про що саме мова."
+    ],
+    "rows": []
+   },
+   {
+    "t": "Після цих дієслів — Gerund (V-ing)",
+    "rows": [
+     [
+      "enjoy",
+      "насолоджуватися",
+      "I enjoy reading."
+     ],
+     [
+      "avoid",
+      "уникати",
+      "She avoids driving at night."
+     ],
+     [
+      "mind",
+      "заперечувати",
+      "Do you mind opening the window?"
+     ],
+     [
+      "finish",
+      "закінчувати",
+      "He finished working."
+     ],
+     [
+      "suggest / recommend",
+      "пропонувати / рекомендувати",
+      "She suggested going out."
+     ],
+     [
+      "consider",
+      "розглядати",
+      "I'm considering changing my job."
+     ],
+     [
+      "admit / deny",
+      "визнавати / заперечувати",
+      "He admitted making a mistake."
+     ],
+     [
+      "imagine",
+      "уявляти",
+      "Imagine living abroad!"
+     ],
+     [
+      "keep",
+      "продовжувати",
+      "Keep trying!"
+     ],
+     [
+      "practise",
+      "практикувати",
+      "I practise speaking English."
+     ],
+     [
+      "miss",
+      "сумувати / пропускати",
+      "I miss playing volleyball."
+     ],
+     [
+      "postpone",
+      "відкладати",
+      "They postponed meeting us."
+     ],
+     [
+      "give up / risk",
+      "кидати / ризикувати",
+      "She gave up smoking."
+     ],
+     [
+      "can't help",
+      "не могти стриматися",
+      "I can't help laughing."
+     ]
+    ]
+   },
+   {
+    "t": "Після цих дієслів — Infinitive (to + V)",
+    "rows": [
+     [
+      "want / would like",
+      "хотіти / хотілося б",
+      "I'd like to learn English."
+     ],
+     [
+      "decide",
+      "вирішувати",
+      "She decided to leave."
+     ],
+     [
+      "hope / expect",
+      "сподіватися / очікувати",
+      "I hope to see you soon."
+     ],
+     [
+      "plan",
+      "планувати",
+      "We plan to move abroad."
+     ],
+     [
+      "agree / refuse",
+      "погоджуватися / відмовлятися",
+      "He agreed to help me."
+     ],
+     [
+      "promise / offer",
+      "обіцяти / пропонувати",
+      "She offered to help."
+     ],
+     [
+      "manage",
+      "зуміти",
+      "He managed to finish it."
+     ],
+     [
+      "afford",
+      "дозволити собі",
+      "I can't afford to buy it."
+     ],
+     [
+      "learn",
+      "навчитися",
+      "I learned to swim."
+     ],
+     [
+      "seem / tend",
+      "здаватися / мати схильність",
+      "He seems to be tired."
+     ],
+     [
+      "fail / pretend",
+      "не вдатися / вдавати",
+      "She failed to understand."
+     ],
+     [
+      "choose",
+      "обирати",
+      "I chose to stay."
+     ]
+    ]
+   },
+   {
+    "t": "Обидві форми, значення майже не змінюється",
+    "rows": [
+     [
+      "like",
+      "I like reading.",
+      "I like to read."
+     ],
+     [
+      "love / hate",
+      "I love cooking.",
+      "I hate to wait."
+     ],
+     [
+      "prefer",
+      "I prefer walking.",
+      "I prefer to walk."
+     ],
+     [
+      "begin / start",
+      "It began raining.",
+      "It began to rain."
+     ],
+     [
+      "continue",
+      "He continued talking.",
+      "He continued to talk."
+     ]
+    ]
+   },
+   {
+    "t": "Обидві форми, значення змінюється",
+    "rows": [
+     [
+      "remember",
+      "remember doing — пам'ятати, як зробила",
+      "remember to do — не забути зробити"
+     ],
+     [
+      "forget",
+      "forget doing — забути, що робила",
+      "forget to do — забути зробити"
+     ],
+     [
+      "stop",
+      "stop doing — припинити дію",
+      "stop to do — зупинитися, щоб зробити"
+     ],
+     [
+      "try",
+      "try doing — спробувати як спосіб",
+      "try to do — намагатися"
+     ],
+     [
+      "regret",
+      "regret doing — шкодувати про зроблене",
+      "regret to say — із жалем повідомляти"
+     ],
+     [
+      "mean",
+      "mean doing — означати",
+      "mean to do — мати намір"
+     ],
+     [
+      "go on",
+      "go on doing — продовжувати те саме",
+      "go on to do — перейти до наступної дії"
+     ]
+    ]
+   },
+   {
+    "t": "Verb + object + to-infinitive",
+    "rows": [
+     [
+      "want / ask / tell",
+      "I want you to stay.",
+      "She asked me to help."
+     ],
+     [
+      "allow / advise",
+      "They allowed us to enter.",
+      "I advised him to leave."
+     ],
+     [
+      "encourage / invite",
+      "She encouraged me to try.",
+      "He invited me to join."
+     ],
+     [
+      "expect / remind / persuade",
+      "Remind me to call her.",
+      "I persuaded him to come."
+     ]
+    ]
+   },
+   {
+    "t": "Після прийменників — Gerund (V-ing)",
+    "p": [
+     "Запам'ятай: у look forward to та be used to слово to — це прийменник, тому після нього V-ing, а не інфінітив."
+    ],
+    "rows": [
+     [
+      "interested in / good at",
+      "I'm interested in learning English.",
+      "She's good at cooking."
+     ],
+     [
+      "afraid of / tired of",
+      "He's afraid of flying.",
+      "I'm tired of waiting."
+     ],
+     [
+      "instead of / without",
+      "Instead of driving, we walked.",
+      "She left without saying goodbye."
+     ],
+     [
+      "before / after",
+      "Wash your hands before eating.",
+      "After finishing work, I went home."
+     ],
+     [
+      "look forward to / be used to",
+      "I look forward to seeing you.",
+      "I'm used to waking up early."
+     ]
+    ]
+   }
+  ]
  }
 }
