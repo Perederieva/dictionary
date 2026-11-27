@@ -9,7 +9,7 @@ let MORE = {};
 let VIS = {};
 let RULES = [];
 let RULE_GROUPS = [];
-let TIPS = {};
+let DRILL = {};
 let loading = null;
 
 export function loadGram() {
@@ -23,7 +23,7 @@ export function loadGram() {
       TOPICS = d.topics || [];
       MORE = d.more || {};
       VIS = d.vis || {};
-      TIPS = d.tips || {};
+      DRILL = d.drill || {};
       RULES = (d.cheat && d.cheat.rules) || [];
       RULE_GROUPS = (d.cheat && d.cheat.groups) || [];
     }).catch((e) => {
@@ -250,6 +250,12 @@ function finish() {
     render();
     return;
   }
+  if (quiz.drill) {
+    quiz.after = [];
+    view = 'result';
+    render();
+    return;
+  }
   const by = new Map();
   quiz.items.forEach((q, i) => {
     const x = by.get(q.tid) || { r: 0, n: 0 };
@@ -365,15 +371,10 @@ function renderList() {
     ));
   });
   kids.push(el('section', { class: 'group' }, el('h3', { text: 'Підсумок рівня ' + LEVEL }), el('ol', { class: 'glist' }, testItem('all', 'Підсумковий тест ' + LEVEL, FINAL))));
-  const fold = (r) => el('details', { class: 'fold' },
-    el('summary', null, el('span', { class: 'fw', text: r.t })),
-    r.p.map((x) => el('p', { class: 'ft' }, rich(x))),
-    el('ul', { class: 'fex', lang: 'en' }, r.ex.map((x) => el('li', { text: x })))
-  );
   kids.push(el('section', { class: 'group gcheat' },
     el('h3', { text: 'Шпаргалка' }),
-    el('p', { class: 'note', text: 'Дрібні правила поза темами: як пишуться слова і які прийменники ставити.' }),
-    RULE_GROUPS.map((g) => el('div', { class: 'gcheatg' }, el('p', { class: 'gcheath', text: g.t }), el('div', { class: 'folds' }, RULES.filter((r) => r.g === g.id).map(fold))))
+    el('p', { class: 'note', text: 'Дрібні правила поза темами: правопис, прийменники і списки дієслів з V-ing та to + V.' }),
+    RULE_GROUPS.map((g) => el('div', { class: 'gcheatg' }, el('p', { class: 'gcheath', text: g.t }), el('div', { class: 'folds' }, RULES.filter((r) => r.g === g.id).map(foldBlock))))
   ));
   return kids;
 }
@@ -527,15 +528,23 @@ function ruleBlock(p) {
   return box;
 }
 
-function tipsBlock(list) {
-  return el('section', { class: 'group' }, el('h3', { text: 'Tips' }), el('div', { class: 'folds' }, list.map((f) => el('details', { class: 'fold' },
-    el('summary', null, el('span', { class: 'fw', text: f.t })),
-    (f.p || []).map((x) => el('p', { class: 'ft' }, rich(x))),
-    f.rows && f.rows.length ? el('ul', { class: 'trows' }, f.rows.map((r) => el('li', { class: 'trow' },
-      el('b', { class: 'tr-h', lang: 'en', text: r[0] }),
-      r.slice(1).map((c) => el('span', { class: 'tr-l' }, rich(c)))
+function foldBlock(r) {
+  return el('details', { class: 'fold' },
+    el('summary', null, el('span', { class: 'fw', text: r.t })),
+    (r.p || []).map((x) => el('p', { class: 'ft' }, rich(x))),
+    r.ex && r.ex.length ? el('ul', { class: 'fex', lang: 'en' }, r.ex.map((x) => el('li', { text: x }))) : null,
+    r.rows && r.rows.length ? el('ul', { class: 'trows' }, r.rows.map((row) => el('li', { class: 'trow' },
+      el('b', { class: 'tr-h', lang: 'en', text: row[0] }),
+      row.slice(1).map((c) => el('span', { class: 'tr-l' }, rich(c)))
     ))) : null
-  ))));
+  );
+}
+
+function startDrill(id) {
+  const dr = DRILL[id];
+  if (!dr) return;
+  startTopic(id, shuffle(dr.items).slice(0, dr.n || 15));
+  quiz.drill = true;
 }
 
 function renderTopic() {
@@ -552,6 +561,8 @@ function renderTopic() {
   const nAi = aiOf(t.id).length;
   const pool = t.q.length + ' ' + plural(t.q.length, 'вправа', 'вправи', 'вправ') + (nAi ? ' + ' + nAi + ' від ШІ' : '');
   const info = (r ? 'Правильних ' + Math.round((r.ok / Math.max(r.n, 1)) * 100) + '% з ' + r.n + ' · ' + (st === 'due' ? 'час повторити' : 'наступне повторення ' + r.d.split('-').reverse().slice(0, 2).join('.')) + ' · ' : '') + 'У підході ' + PER + ' з ' + pool;
+  const drillBtn = DRILL[t.id] ? el('button', { type: 'button', class: 'btn', id: 'gDrill', text: DRILL[t.id].t }) : null;
+  if (drillBtn) drillBtn.addEventListener('click', () => startDrill(t.id));
   const aiBtn = el('button', { type: 'button', class: 'btn ai-only', id: 'gAi', text: 'Нові вправи від ШІ' });
   aiBtn.addEventListener('click', () => makeAi(t, aiBtn));
   if (aiBusy === t.id) {
@@ -578,9 +589,8 @@ function renderTopic() {
     el('section', { class: 'group' }, el('h3', { text: 'Пояснення' }), el('div', { class: 'box gbox' }, t.rule.map(ruleBlock))),
     el('section', { class: 'group' }, el('h3', { text: 'Приклади' }), el('ul', { class: 'box gex' }, t.ex.map((e) => el('li', null, el('span', { class: 'gen', lang: 'en', text: e[0] }), el('span', { class: 'guk', text: e[1] }))))),
     el('section', { class: 'group' }, el('h3', { text: 'Типові помилки' }), el('ul', { class: 'box gerr' }, t.err.map((e) => el('li', null, el('s', { lang: 'en', text: e[0] }), el('span', { lang: 'en', text: e[1] }))))),
-    TIPS[t.id] ? tipsBlock(TIPS[t.id]) : null,
     vis && vis.chk ? el('section', { class: 'group' }, el('h3', { text: 'Перевір себе' }), checkBlock(vis.chk)) : null,
-    el('div', { class: 'gstart' }, go, aiBtn, aiNote ? el('p', { class: 'aistatus ai-only' }, el('span', { class: 'aitext err', text: aiNote })) : null, el('p', { class: 'note', text: info }))
+    el('div', { class: 'gstart' }, go, drillBtn, aiBtn, aiNote ? el('p', { class: 'aistatus ai-only' }, el('span', { class: 'aitext err', text: aiNote })) : null, el('p', { class: 'note', text: info }))
   ];
 }
 
@@ -809,7 +819,7 @@ function renderResult() {
     }))));
   }
   const again = el('button', { type: 'button', class: 'btn', text: 'Ще раз' });
-  again.addEventListener('click', () => (quiz.test ? startTest(quiz.test) : quiz.tid ? startTopic(quiz.tid) : startMix()));
+  again.addEventListener('click', () => (quiz.test ? startTest(quiz.test) : quiz.drill ? startDrill(quiz.tid) : quiz.tid ? startTopic(quiz.tid) : startMix()));
   const back = el('button', { type: 'button', class: 'btn primary', text: 'До тем' });
   back.addEventListener('click', () => { view = 'list'; quiz = null; render(); });
   kids.push(el('div', { class: 'gacts' }, back, quiz.tid || quiz.test || gramSummary().due ? again : null));

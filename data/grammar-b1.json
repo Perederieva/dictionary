@@ -7656,6 +7656,10 @@
    {
     "id": "words",
     "t": "Прийменники і сталі вирази"
+   },
+   {
+    "id": "gi",
+    "t": "Gerund і infinitive: списки дієслів"
    }
   ],
   "rules": [
@@ -7782,21 +7786,21 @@
      "favourite / favorite, colour / color, neighbour / neighbor",
      "travelled / traveled, centre / center, cosy / cozy"
     ]
-   }
-  ]
- },
- "tips": {
-  "gerinf": [
+   },
    {
+    "g": "gi",
     "t": "Швидкий алгоритм",
     "p": [
      "Після прийменника → V-ing. Після want / decide / hope / plan → to + V. Після enjoy / avoid / finish / suggest → V-ing.",
      "Для remember, forget, stop, try і regret перевіряй значення: від форми залежить, про що саме мова."
     ],
-    "rows": []
+    "ex": []
    },
    {
+    "g": "gi",
     "t": "Після цих дієслів — Gerund (V-ing)",
+    "p": [],
+    "ex": [],
     "rows": [
      [
       "enjoy",
@@ -7871,7 +7875,10 @@
     ]
    },
    {
+    "g": "gi",
     "t": "Після цих дієслів — Infinitive (to + V)",
+    "p": [],
+    "ex": [],
     "rows": [
      [
       "want / would like",
@@ -7936,7 +7943,10 @@
     ]
    },
    {
+    "g": "gi",
     "t": "Обидві форми, значення майже не змінюється",
+    "p": [],
+    "ex": [],
     "rows": [
      [
       "like",
@@ -7966,7 +7976,10 @@
     ]
    },
    {
+    "g": "gi",
     "t": "Обидві форми, значення змінюється",
+    "p": [],
+    "ex": [],
     "rows": [
      [
       "remember",
@@ -8006,7 +8019,10 @@
     ]
    },
    {
+    "g": "gi",
     "t": "Verb + object + to-infinitive",
+    "p": [],
+    "ex": [],
     "rows": [
      [
       "want / ask / tell",
@@ -8031,10 +8047,12 @@
     ]
    },
    {
+    "g": "gi",
     "t": "Після прийменників — Gerund (V-ing)",
     "p": [
      "Запам'ятай: у look forward to та be used to слово to — це прийменник, тому після нього V-ing, а не інфінітив."
     ],
+    "ex": [],
     "rows": [
      [
       "interested in / good at",
@@ -8064,5 +8082,703 @@
     ]
    }
   ]
+ },
+ "drill": {
+  "gerinf": {
+   "t": "Тренувати: V-ing чи to + V",
+   "n": 15,
+   "items": [
+    {
+     "k": "p",
+     "s": "We enjoy ___ long walks by the river.",
+     "o": [
+      "walking",
+      "to walk",
+      "walk"
+     ],
+     "w": "enjoy + V-ing (насолоджуватися)."
+    },
+    {
+     "k": "p",
+     "s": "He avoids ___ in the city centre.",
+     "o": [
+      "driving",
+      "to drive",
+      "drive"
+     ],
+     "w": "avoid + V-ing (уникати)."
+    },
+    {
+     "k": "p",
+     "s": "Do you mind ___ the window?",
+     "o": [
+      "opening",
+      "to open",
+      "open"
+     ],
+     "w": "mind + V-ing (заперечувати)."
+    },
+    {
+     "k": "p",
+     "s": "I'll call you when I finish ___ dinner.",
+     "o": [
+      "cooking",
+      "to cook",
+      "cook"
+     ],
+     "w": "finish + V-ing (закінчувати)."
+    },
+    {
+     "k": "p",
+     "s": "She suggested ___ to the cinema.",
+     "o": [
+      "going",
+      "to go",
+      "go"
+     ],
+     "w": "suggest + V-ing (пропонувати)."
+    },
+    {
+     "k": "p",
+     "s": "I recommend ___ the museum in the morning.",
+     "o": [
+      "visiting",
+      "to visit",
+      "visit"
+     ],
+     "w": "recommend + V-ing (рекомендувати)."
+    },
+    {
+     "k": "p",
+     "s": "We're considering ___ a bigger flat.",
+     "o": [
+      "renting",
+      "to rent",
+      "rent"
+     ],
+     "w": "consider + V-ing (розглядати)."
+    },
+    {
+     "k": "p",
+     "s": "He admitted ___ the window.",
+     "o": [
+      "breaking",
+      "to break",
+      "break"
+     ],
+     "w": "admit + V-ing (визнавати)."
+    },
+    {
+     "k": "p",
+     "s": "She denied ___ the money.",
+     "o": [
+      "taking",
+      "to take",
+      "take"
+     ],
+     "w": "deny + V-ing (заперечувати)."
+    },
+    {
+     "k": "p",
+     "s": "Can you imagine ___ on the moon?",
+     "o": [
+      "living",
+      "to live",
+      "live"
+     ],
+     "w": "imagine + V-ing (уявляти)."
+    },
+    {
+     "k": "p",
+     "s": "Keep ___, you're almost there!",
+     "o": [
+      "going",
+      "to go",
+      "go"
+     ],
+     "w": "keep + V-ing (продовжувати)."
+    },
+    {
+     "k": "p",
+     "s": "I practise ___ the guitar every day.",
+     "o": [
+      "playing",
+      "to play",
+      "play"
+     ],
+     "w": "practise + V-ing (практикувати)."
+    },
+    {
+     "k": "p",
+     "s": "I miss ___ my grandparents at weekends.",
+     "o": [
+      "seeing",
+      "to see",
+      "see"
+     ],
+     "w": "miss + V-ing (сумувати)."
+    },
+    {
+     "k": "p",
+     "s": "They postponed ___ the decision until Monday.",
+     "o": [
+      "making",
+      "to make",
+      "make"
+     ],
+     "w": "postpone + V-ing (відкладати)."
+    },
+    {
+     "k": "p",
+     "s": "He gave up ___ coffee last year.",
+     "o": [
+      "drinking",
+      "to drink",
+      "drink"
+     ],
+     "w": "give up + V-ing (кидати)."
+    },
+    {
+     "k": "p",
+     "s": "You risk ___ your job if you are late again.",
+     "o": [
+      "losing",
+      "to lose",
+      "lose"
+     ],
+     "w": "risk + V-ing (ризикувати)."
+    },
+    {
+     "k": "p",
+     "s": "I can't help ___ when he tells that joke.",
+     "o": [
+      "laughing",
+      "to laugh",
+      "laugh"
+     ],
+     "w": "can't help + V-ing (не могти стриматися)."
+    },
+    {
+     "k": "p",
+     "s": "I want ___ a new phone.",
+     "o": [
+      "to buy",
+      "buying",
+      "buy"
+     ],
+     "w": "want + to + V (хотіти)."
+    },
+    {
+     "k": "p",
+     "s": "I'd like ___ a table for two.",
+     "o": [
+      "to book",
+      "booking",
+      "book"
+     ],
+     "w": "would like + to + V (хотілося б)."
+    },
+    {
+     "k": "p",
+     "s": "She decided ___ her job.",
+     "o": [
+      "to change",
+      "changing",
+      "change"
+     ],
+     "w": "decide + to + V (вирішувати)."
+    },
+    {
+     "k": "p",
+     "s": "We hope ___ you again soon.",
+     "o": [
+      "to see",
+      "seeing",
+      "see"
+     ],
+     "w": "hope + to + V (сподіватися)."
+    },
+    {
+     "k": "p",
+     "s": "I don't expect ___ the exam easily.",
+     "o": [
+      "to pass",
+      "passing",
+      "pass"
+     ],
+     "w": "expect + to + V (очікувати)."
+    },
+    {
+     "k": "p",
+     "s": "They plan ___ a house next year.",
+     "o": [
+      "to build",
+      "building",
+      "build"
+     ],
+     "w": "plan + to + V (планувати)."
+    },
+    {
+     "k": "p",
+     "s": "He agreed ___ me with the move.",
+     "o": [
+      "to help",
+      "helping",
+      "help"
+     ],
+     "w": "agree + to + V (погоджуватися)."
+    },
+    {
+     "k": "p",
+     "s": "She refused ___ the contract.",
+     "o": [
+      "to sign",
+      "signing",
+      "sign"
+     ],
+     "w": "refuse + to + V (відмовлятися)."
+    },
+    {
+     "k": "p",
+     "s": "He promised ___ me every day.",
+     "o": [
+      "to call",
+      "calling",
+      "call"
+     ],
+     "w": "promise + to + V (обіцяти)."
+    },
+    {
+     "k": "p",
+     "s": "They offered ___ us a lift.",
+     "o": [
+      "to give",
+      "giving",
+      "give"
+     ],
+     "w": "offer + to + V (пропонувати)."
+    },
+    {
+     "k": "p",
+     "s": "We managed ___ the last train.",
+     "o": [
+      "to catch",
+      "catching",
+      "catch"
+     ],
+     "w": "manage + to + V (зуміти)."
+    },
+    {
+     "k": "p",
+     "s": "I can't afford ___ a new car.",
+     "o": [
+      "to buy",
+      "buying",
+      "buy"
+     ],
+     "w": "afford + to + V (дозволити собі)."
+    },
+    {
+     "k": "p",
+     "s": "She learned ___ when she was five.",
+     "o": [
+      "to swim",
+      "swimming",
+      "swim"
+     ],
+     "w": "learn + to + V (навчитися)."
+    },
+    {
+     "k": "p",
+     "s": "He seems ___ very tired today.",
+     "o": [
+      "to be",
+      "being",
+      "be"
+     ],
+     "w": "seem + to + V (здаватися)."
+    },
+    {
+     "k": "p",
+     "s": "I tend ___ up early on Sundays.",
+     "o": [
+      "to wake",
+      "waking",
+      "wake"
+     ],
+     "w": "tend + to + V (мати схильність)."
+    },
+    {
+     "k": "p",
+     "s": "She failed ___ what he meant.",
+     "o": [
+      "to understand",
+      "understanding",
+      "understand"
+     ],
+     "w": "fail + to + V (не вдатися)."
+    },
+    {
+     "k": "p",
+     "s": "She pretended ___ me.",
+     "o": [
+      "to ignore",
+      "ignoring",
+      "ignore"
+     ],
+     "w": "pretend + to + V (вдавати)."
+    },
+    {
+     "k": "p",
+     "s": "I chose ___ at home.",
+     "o": [
+      "to stay",
+      "staying",
+      "stay"
+     ],
+     "w": "choose + to + V (обирати)."
+    },
+    {
+     "k": "p",
+     "s": "I remember ___ the door, but the alarm still went off.",
+     "o": [
+      "locking",
+      "to lock",
+      "lock"
+     ],
+     "w": "remember doing — пам'ятати, що зробила."
+    },
+    {
+     "k": "p",
+     "s": "Remember ___ the door when you leave.",
+     "o": [
+      "to lock",
+      "locking",
+      "lock"
+     ],
+     "w": "remember to do — не забути зробити."
+    },
+    {
+     "k": "p",
+     "s": "I'll never forget ___ the sea for the first time.",
+     "o": [
+      "seeing",
+      "to see",
+      "see"
+     ],
+     "w": "forget doing — (не) забути те, що вже було."
+    },
+    {
+     "k": "p",
+     "s": "Don't forget ___ your passport.",
+     "o": [
+      "to take",
+      "taking",
+      "take"
+     ],
+     "w": "forget to do — забути зробити."
+    },
+    {
+     "k": "p",
+     "s": "He stopped ___ two years ago.",
+     "o": [
+      "smoking",
+      "to smoke",
+      "smoke"
+     ],
+     "w": "stop doing — припинити дію."
+    },
+    {
+     "k": "p",
+     "s": "We stopped ___ a coffee on the way.",
+     "o": [
+      "to have",
+      "having",
+      "have"
+     ],
+     "w": "stop to do — зупинитися, щоб зробити."
+    },
+    {
+     "k": "p",
+     "s": "If you can't sleep, try ___ a warm bath.",
+     "o": [
+      "taking",
+      "to take",
+      "take"
+     ],
+     "w": "try doing — спробувати як спосіб."
+    },
+    {
+     "k": "p",
+     "s": "I tried ___ the box, but it was too heavy.",
+     "o": [
+      "to lift",
+      "lifting",
+      "lift"
+     ],
+     "w": "try to do — намагатися."
+    },
+    {
+     "k": "p",
+     "s": "I regret ___ him my password.",
+     "o": [
+      "telling",
+      "to tell",
+      "tell"
+     ],
+     "w": "regret doing — шкодувати про зроблене."
+    },
+    {
+     "k": "p",
+     "s": "We regret ___ you that the flight is cancelled.",
+     "o": [
+      "to inform",
+      "informing",
+      "inform"
+     ],
+     "w": "regret to say/inform — із жалем повідомляти."
+    },
+    {
+     "k": "p",
+     "s": "Learning a language means ___ every day.",
+     "o": [
+      "practising",
+      "to practise",
+      "practise"
+     ],
+     "w": "mean doing — означати."
+    },
+    {
+     "k": "p",
+     "s": "I'm sorry, I didn't mean ___ you.",
+     "o": [
+      "to upset",
+      "upsetting",
+      "upset"
+     ],
+     "w": "mean to do — мати намір."
+    },
+    {
+     "k": "p",
+     "s": "She went on ___ even after the music stopped.",
+     "o": [
+      "dancing",
+      "to dance",
+      "dance"
+     ],
+     "w": "go on doing — продовжувати те саме."
+    },
+    {
+     "k": "p",
+     "s": "After school he went on ___ a doctor.",
+     "o": [
+      "to become",
+      "becoming",
+      "become"
+     ],
+     "w": "go on to do — перейти до наступної дії."
+    },
+    {
+     "k": "p",
+     "s": "I want you ___ here with me.",
+     "o": [
+      "to stay",
+      "staying",
+      "stay"
+     ],
+     "w": "want + кому + to + V."
+    },
+    {
+     "k": "p",
+     "s": "She asked me ___ the window.",
+     "o": [
+      "to close",
+      "closing",
+      "close"
+     ],
+     "w": "ask + кому + to + V."
+    },
+    {
+     "k": "p",
+     "s": "The teacher told us ___ quiet.",
+     "o": [
+      "to be",
+      "being",
+      "be"
+     ],
+     "w": "tell + кому + to + V."
+    },
+    {
+     "k": "p",
+     "s": "They don't allow people ___ photos here.",
+     "o": [
+      "to take",
+      "taking",
+      "take"
+     ],
+     "w": "allow + кому + to + V."
+    },
+    {
+     "k": "p",
+     "s": "I advised him ___ a doctor.",
+     "o": [
+      "to see",
+      "seeing",
+      "see"
+     ],
+     "w": "advise + кому + to + V."
+    },
+    {
+     "k": "p",
+     "s": "My parents encouraged me ___ abroad.",
+     "o": [
+      "to study",
+      "studying",
+      "study"
+     ],
+     "w": "encourage + кому + to + V."
+    },
+    {
+     "k": "p",
+     "s": "She invited us ___ her party.",
+     "o": [
+      "to join",
+      "joining",
+      "join"
+     ],
+     "w": "invite + кому + to + V."
+    },
+    {
+     "k": "p",
+     "s": "I expect you ___ on time.",
+     "o": [
+      "to arrive",
+      "arriving",
+      "arrive"
+     ],
+     "w": "expect + кому + to + V."
+    },
+    {
+     "k": "p",
+     "s": "Remind me ___ milk.",
+     "o": [
+      "to buy",
+      "buying",
+      "buy"
+     ],
+     "w": "remind + кому + to + V."
+    },
+    {
+     "k": "p",
+     "s": "I persuaded him ___ with us.",
+     "o": [
+      "to come",
+      "coming",
+      "come"
+     ],
+     "w": "persuade + кому + to + V."
+    },
+    {
+     "k": "p",
+     "s": "I'm interested in ___ Spanish.",
+     "o": [
+      "learning",
+      "to learn",
+      "learn"
+     ],
+     "w": "interested in + V-ing: після прийменника завжди -ing."
+    },
+    {
+     "k": "p",
+     "s": "She's really good at ___ pasta.",
+     "o": [
+      "making",
+      "to make",
+      "make"
+     ],
+     "w": "good at + V-ing: після прийменника завжди -ing."
+    },
+    {
+     "k": "p",
+     "s": "He's afraid of ___ .",
+     "o": [
+      "flying",
+      "to fly",
+      "fly"
+     ],
+     "w": "afraid of + V-ing: після прийменника завжди -ing."
+    },
+    {
+     "k": "p",
+     "s": "I'm tired of ___ for the bus.",
+     "o": [
+      "waiting",
+      "to wait",
+      "wait"
+     ],
+     "w": "tired of + V-ing: після прийменника завжди -ing."
+    },
+    {
+     "k": "p",
+     "s": "Instead of ___ a taxi, we walked.",
+     "o": [
+      "taking",
+      "to take",
+      "take"
+     ],
+     "w": "instead of + V-ing: після прийменника завжди -ing."
+    },
+    {
+     "k": "p",
+     "s": "She left without ___ goodbye.",
+     "o": [
+      "saying",
+      "to say",
+      "say"
+     ],
+     "w": "without + V-ing: після прийменника завжди -ing."
+    },
+    {
+     "k": "p",
+     "s": "Wash your hands before ___ .",
+     "o": [
+      "eating",
+      "to eat",
+      "eat"
+     ],
+     "w": "before + V-ing: після прийменника завжди -ing."
+    },
+    {
+     "k": "p",
+     "s": "After ___ work, I went home.",
+     "o": [
+      "finishing",
+      "to finish",
+      "finish"
+     ],
+     "w": "after + V-ing: після прийменника завжди -ing."
+    },
+    {
+     "k": "p",
+     "s": "I look forward to ___ you.",
+     "o": [
+      "seeing",
+      "to see",
+      "see"
+     ],
+     "w": "look forward to + V-ing: після прийменника завжди -ing. Тут to — прийменник."
+    },
+    {
+     "k": "p",
+     "s": "I'm used to ___ up early.",
+     "o": [
+      "waking",
+      "to wake",
+      "wake"
+     ],
+     "w": "be used to + V-ing: після прийменника завжди -ing. Тут to — прийменник."
+    }
+   ]
+  }
  }
 }
