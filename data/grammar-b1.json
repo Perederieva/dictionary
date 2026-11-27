@@ -645,12 +645,12 @@
    "t": "Present Perfect Continuous: for and since",
    "s": "Як довго триває дія",
    "rule": [
-    "Present Perfect Continuous: have/has been + -ing (I've been working, she's been studying). Питання: Have you been waiting long? Заперечення: I haven't been sleeping well.",
-    "Вживаємо, коли дія почалася в минулому і триває досі, а важливо, як довго: I've been learning English for three years. Типове питання — How long have you been…?",
-    "Також для дії, яка щойно скінчилася і має видимий наслідок: You look tired — have you been running? It's been raining (земля мокра).",
-    "for + період (for two hours, for ages, for a long time), since + точка початку (since 2020, since Monday, since 9 o'clock, since I was a child). Після since може йти ціле речення в Past Simple: since we moved here.",
-    "Simple чи Continuous? Present Perfect Simple — результат, кількість, завершене: I've written three emails. I've painted the room (готово). Continuous — процес і тривалість: I've been writing emails all morning. I've been painting the room (ще фарбую або щойно закінчив, руки в фарбі).",
-    "Дієслова стану (know, be, have у значенні «мати», like, believe) — тільки Present Perfect Simple: I've known her for years, We've been married since 2015."
+    "# Як будуємо\nhave / has + been + дієслово з -ing.\n→ I've been working. | Я працюю (вже якийсь час).\n→ She's been studying. | Вона вчиться.\n→ Have you been waiting long? | Ти вже давно чекаєш?\n→ I haven't been sleeping well. | Останнім часом я погано сплю.",
+    "# 1. Дія почалася в минулому й триває досі\nГоловне тут — як довго це триває. Типове питання: How long have you been…?\n→ I've been learning English for three years. | Я вчу англійську вже три роки.\n→ How long have you been waiting? | Скільки ти вже чекаєш?",
+    "# 2. Дія щойно скінчилася, а наслідок видно зараз\nСама дія закінчилась, але її сліди видно просто зараз.\n→ You look tired. Have you been running? | Ти виглядаєш втомленою. Ти бігала?\n→ The ground is wet. It's been raining. | Земля мокра. Йшов дощ.",
+    "# for і since\nfor — скільки триває (період). since — відколи (точка початку).\n→ for two hours, for ages, for a long time\n→ since 2020, since Monday, since 9 o'clock\nПісля since може йти ціле речення в Past Simple.\n→ I've been living here since we moved. | Я живу тут відтоді, як ми переїхали.",
+    "# Simple чи Continuous?\nPresent Perfect Simple — результат або кількість: що зроблено і скільки.\n→ I've written three emails. | Я написала три листи.\n→ I've painted the room. | Я пофарбувала кімнату (готово).\nPresent Perfect Continuous — процес і тривалість: чим займалася і як довго.\n→ I've been writing emails all morning. | Я пишу листи весь ранок.\n→ I've been painting the room. | Я фарбую кімнату (ще фарбую або щойно закінчила).",
+    "# Дієслова стану — лише Simple\nКілька дієслів не вживаємо з -ing навіть у Perfect: know, be (у стані), have (мати), like, love, believe, want.\n→ I've known her for years. | Я знаю її багато років.\n→ We've been married since 2015. | Ми одружені з 2015 року."
    ],
    "ex": [
     [
@@ -1712,7 +1712,7 @@
     },
     {
      "k": "t",
-     "s": "Nobody ___ (manage) to solve the problem. (minule)",
+     "s": "Nobody ___ (manage) to solve the problem. (про минуле)",
      "a": [
       "managed"
      ],
@@ -1890,7 +1890,7 @@
     },
     {
      "k": "t",
-     "s": "He ___ (have to) wear glasses for reading. (теперішній, he)",
+     "s": "He ___ (have to) wear glasses for reading. (теперішній час)",
      "a": [
       "has to"
      ],

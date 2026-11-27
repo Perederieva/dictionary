@@ -150,7 +150,7 @@ function startTopic(id, list) {
   const t = topicOf(id);
   if (!t) return;
   const src = list || shuffle(bankOf(t)).slice(0, PER);
-  quiz = { items: src.map((q) => prepare(t, q)), i: 0, res: [], tid: id, ans: null };
+  quiz = { items: src.map((q) => prepare(t, q)), i: 0, res: [], tid: id, ans: null, shown: Date.now() };
   view = 'quiz';
   render();
   window.scrollTo(0, 0);
@@ -212,7 +212,7 @@ function startMix() {
   const per = Math.max(2, Math.ceil(MIX / due.length));
   let items = [];
   due.forEach((t) => { items = items.concat(shuffle(bankOf(t)).slice(0, per).map((q) => prepare(t, q))); });
-  quiz = { items: shuffle(items).slice(0, Math.max(MIX, due.length * 2)), i: 0, res: [], tid: '', ans: null };
+  quiz = { items: shuffle(items).slice(0, Math.max(MIX, due.length * 2)), i: 0, res: [], tid: '', ans: null, shown: Date.now() };
   view = 'quiz';
   render();
 }
@@ -228,7 +228,7 @@ function startTest(gid) {
     const t = topicOf(id);
     if (t) items = items.concat(shuffle(bankOf(t)).slice(0, per).map((q) => prepare(t, q)));
   });
-  quiz = { items: shuffle(items).slice(0, size), i: 0, res: [], tid: '', test: gid, ans: null };
+  quiz = { items: shuffle(items).slice(0, size), i: 0, res: [], tid: '', test: gid, ans: null, shown: Date.now() };
   view = 'quiz';
   render();
   window.scrollTo(0, 0);
@@ -264,15 +264,19 @@ function finish() {
 
 function answer(ok, given) {
   if (!quiz || quiz.ans) return;
+  if (Date.now() - (quiz.shown || 0) < 350) return;
   quiz.ans = { ok: ok, given: given };
   quiz.res[quiz.i] = quiz.ans;
+  quiz.answered = Date.now();
   render();
 }
 
 function next() {
   if (!quiz || !quiz.ans) return;
+  if (Date.now() - (quiz.answered || 0) < 450) return;
   quiz.i++;
   quiz.ans = null;
+  quiz.shown = Date.now();
   if (quiz.i >= quiz.items.length) finish();
   else render();
 }
@@ -508,6 +512,19 @@ function rich(text) {
   return out;
 }
 
+function ruleBlock(p) {
+  if (p.indexOf('\n') === -1 && p.charAt(0) !== '#') return el('p', { class: 'grule' }, rich(p));
+  const box = el('div', { class: 'grule gsec' });
+  p.split('\n').forEach((line) => {
+    if (line.charAt(0) === '#') box.append(el('h4', { class: 'gsub', text: line.replace(/^#\s*/, '') }));
+    else if (line.charAt(0) === '→') {
+      const parts = line.replace(/^→\s*/, '').split(' | ');
+      box.append(el('p', { class: 'gline' }, el('span', { class: 'gl-en' }, rich(parts[0])), parts[1] ? el('span', { class: 'gl-uk', text: parts[1] }) : null));
+    } else box.append(el('p', { class: 'gtext' }, rich(line)));
+  });
+  return box;
+}
+
 function renderTopic() {
   const t = topicOf(topicId);
   if (!t) {
@@ -545,7 +562,7 @@ function renderTopic() {
       vis.f.map((r) => el('div', { class: 'gfr' }, el('span', { class: 'gfl', text: r[0] }), el('span', { class: 'gfx', lang: 'en' }, formula(r[1])))),
       el('p', { class: 'gfleg' }, el('span', { class: 'fk fk-s', text: 'хто' }), el('span', { class: 'fk fk-a', text: 'допоміжне' }), el('span', { class: 'fk fk-m', text: 'дієслово' }), el('span', { class: 'fk fk-w', text: 'маркер' }))
     )) : null,
-    el('section', { class: 'group' }, el('h3', { text: 'Пояснення' }), el('div', { class: 'box gbox' }, t.rule.map((p) => el('p', { class: 'grule' }, rich(p))))),
+    el('section', { class: 'group' }, el('h3', { text: 'Пояснення' }), el('div', { class: 'box gbox' }, t.rule.map(ruleBlock))),
     el('section', { class: 'group' }, el('h3', { text: 'Приклади' }), el('ul', { class: 'box gex' }, t.ex.map((e) => el('li', null, el('span', { class: 'gen', lang: 'en', text: e[0] }), el('span', { class: 'guk', text: e[1] }))))),
     el('section', { class: 'group' }, el('h3', { text: 'Типові помилки' }), el('ul', { class: 'box gerr' }, t.err.map((e) => el('li', null, el('s', { lang: 'en', text: e[0] }), el('span', { lang: 'en', text: e[1] }))))),
     vis && vis.chk ? el('section', { class: 'group' }, el('h3', { text: 'Перевір себе' }), checkBlock(vis.chk)) : null,

@@ -720,3 +720,10 @@ button.cell { cursor: pointer; }
 .gmine s { color: var(--bad); }
 .gmiss li > span.gmine::before { content: none; }
 .chunk-tail { height: 1px; list-style: none; }
+
+.gsec { margin: 16px 0; }
+.gsub { margin: 0 0 6px; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: var(--accent); }
+.gtext { margin: 6px 0; font-size: .9375rem; line-height: 1.55; }
+.gline { margin: 6px 0; padding: 6px 0 6px 12px; border-left: 2px solid var(--edge); display: flex; flex-direction: column; gap: 2px; }
+.gl-en { font-size: 1rem; line-height: 1.45; }
+.gl-uk { font-size: .875rem; line-height: 1.4; color: var(--muted); }
