@@ -1,4 +1,4 @@
-const CACHE = 'slovnychok-2.8.1';
+const CACHE = 'slovnychok-2.8.2';
 const SHELL = [
   './',
   'index.html',
@@ -33,7 +33,7 @@ const SHELL = [
 const WAIT_MS = 4000;
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
