@@ -1160,7 +1160,7 @@
     },
     {
      "k": "t",
-     "s": "There ___ (use to) be a cinema here.",
+     "s": "There ___ be a cinema here. (раніше)",
      "a": [
       "used to"
      ],
@@ -1184,9 +1184,11 @@
     },
     {
      "k": "t",
-     "s": "When I was little, my grandma ___ (would / tell) me stories every night.",
+     "s": "When I was little, my grandma ___ (tell — звичка в минулому) me stories every night.",
      "a": [
-      "would tell"
+      "would tell",
+      "'d tell",
+      "used to tell"
      ],
      "w": "Повторювана дія в минулому — would tell."
     }
@@ -1323,7 +1325,7 @@
     },
     {
      "k": "t",
-     "s": "Don't worry, I ___ (not / tell) anyone.",
+     "s": "Don't worry, I ___ (tell — обіцянка, заперечення) anyone.",
      "a": [
       "won't tell",
       "will not tell"
@@ -1503,7 +1505,7 @@
     },
     {
      "k": "t",
-     "s": "At midnight I ___ (sleep). (will be …)",
+     "s": "At midnight I ___ (sleep — Future Continuous).",
      "a": [
       "will be sleeping",
       "'ll be sleeping"
@@ -1521,7 +1523,7 @@
     },
     {
      "k": "t",
-     "s": "Will you ___ (go) past the post office? Could you post this letter? (be + -ing)",
+     "s": "Will you ___ (go — Future Continuous) past the post office? Could you post this letter?",
      "a": [
       "be going"
      ],
@@ -1529,7 +1531,7 @@
     },
     {
      "k": "t",
-     "s": "The film ___ (start) by the time we get there. (will have …)",
+     "s": "The film ___ (start — Future Perfect) by the time we get there.",
      "a": [
       "will have started",
       "'ll have started"
@@ -1687,7 +1689,7 @@
     },
     {
      "k": "t",
-     "s": "I'd love to ___ (able) to play the guitar. (be + …)",
+     "s": "I'd love to ___ to play the guitar. (мати змогу)",
      "a": [
       "be able"
      ],
@@ -1704,9 +1706,11 @@
     },
     {
      "k": "t",
-     "s": "We ___ (might / go) to the beach tomorrow, it depends on the weather.",
+     "s": "We ___ (go — можливо) to the beach tomorrow, it depends on the weather.",
      "a": [
-      "might go"
+      "might go",
+      "may go",
+      "could go"
      ],
      "w": "might + базова форма без to."
     },
@@ -1720,7 +1724,7 @@
     },
     {
      "k": "t",
-     "s": "He may ___ (be) at work now.",
+     "s": "He may ___ at work now.",
      "a": [
       "be"
      ],
@@ -1728,7 +1732,7 @@
     },
     {
      "k": "t",
-     "s": "One day robots ___ (be able to) do all the housework. (will …)",
+     "s": "One day robots ___ do all the housework. (зможуть)",
      "a": [
       "will be able to",
       "'ll be able to"
@@ -1872,7 +1876,7 @@
     },
     {
      "k": "t",
-     "s": "I ___ (have to) get up at 6 tomorrow. (will …)",
+     "s": "I ___ get up at 6 tomorrow. (доведеться)",
      "a": [
       "will have to",
       "'ll have to"
@@ -1881,7 +1885,7 @@
     },
     {
      "k": "t",
-     "s": "You ___ (not / should) eat so much sugar.",
+     "s": "You ___ eat so much sugar. (не варто)",
      "a": [
       "shouldn't",
       "should not"
@@ -1898,7 +1902,7 @@
     },
     {
      "k": "t",
-     "s": "We ___ (not / have to) hurry — we've got plenty of time.",
+     "s": "We ___ hurry — we've got plenty of time. (не обов'язково)",
      "a": [
       "don't have to",
       "do not have to"
@@ -1907,7 +1911,7 @@
     },
     {
      "k": "t",
-     "s": "Did you ___ (have) to show your passport?",
+     "s": "Did you ___ to show your passport? (мусити)",
      "a": [
       "have"
      ],
@@ -1915,7 +1919,7 @@
     },
     {
      "k": "t",
-     "s": "Children ___ (not / must) play with matches.",
+     "s": "Children ___ play with matches. (категорично заборонено)",
      "a": [
       "mustn't",
       "must not"
@@ -2055,7 +2059,7 @@
     },
     {
      "k": "t",
-     "s": "She's not answering. She ___ (must / be) busy.",
+     "s": "She's not answering. She ___ busy. (напевно)",
      "a": [
       "must be"
      ],
@@ -2063,7 +2067,7 @@
     },
     {
      "k": "t",
-     "s": "You ___ (can't / be) serious! That's crazy!",
+     "s": "You ___ serious! That's crazy! (не може бути)",
      "a": [
       "can't be",
       "cannot be"
@@ -2072,7 +2076,7 @@
     },
     {
      "k": "t",
-     "s": "They ___ (must / forget) about the meeting. Nobody came. (про минуле)",
+     "s": "They ___ (forget — напевно, про минуле) about the meeting. Nobody came.",
      "a": [
       "must have forgotten",
       "must've forgotten"
@@ -2081,16 +2085,18 @@
     },
     {
      "k": "t",
-     "s": "I ___ (might / leave) my umbrella at the café. (про минуле)",
+     "s": "I ___ (leave — можливо, про минуле) my umbrella at the café.",
      "a": [
       "might have left",
+      "may have left",
+      "could have left",
       "might've left"
      ],
      "w": "might have + left."
     },
     {
      "k": "t",
-     "s": "That ___ (can't / be) the right answer — it's too easy.",
+     "s": "That ___ the right answer — it's too easy. (не може бути)",
      "a": [
       "can't be",
       "cannot be"
@@ -2099,7 +2105,7 @@
     },
     {
      "k": "t",
-     "s": "She ___ (can't / see) us — she didn't say hello. (про минуле)",
+     "s": "She ___ (see — не могла, про минуле) us — she didn't say hello.",
      "a": [
       "can't have seen",
       "cannot have seen",
@@ -2266,12 +2272,14 @@
      "w": "Zero Conditional — Present Simple в обох частинах."
     },
     {
-     "k": "t",
-     "s": "I'll send you a message when I ___ (arrive).",
-     "a": [
-      "arrive"
-     ],
-     "w": "Після when — Present Simple."
+     "k": "p",
+     "s": "I'll send you a message when I ___ at the hotel.",
+     "w": "Після when — Present Simple.",
+     "o": [
+      "arrive",
+      "will arrive",
+      "am going to arrive"
+     ]
     },
     {
      "k": "t",
@@ -2459,7 +2467,7 @@
     },
     {
      "k": "t",
-     "s": "I wish you ___ (stop) interrupting me. (would …)",
+     "s": "I wish you ___ (stop — wish про чужу поведінку) interrupting me.",
      "a": [
       "would stop",
       "'d stop"
@@ -2616,7 +2624,7 @@
     },
     {
      "k": "t",
-     "s": "I ___ (call) you if I had had your number. (would have …)",
+     "s": "I ___ (call — Third Conditional) you if I had had your number.",
      "a": [
       "would have called",
       "'d have called",
@@ -2653,7 +2661,7 @@
     },
     {
      "k": "t",
-     "s": "They ___ (not / meet) if she hadn't missed her flight. (would …)",
+     "s": "They ___ (not / meet — Third Conditional) if she hadn't missed her flight.",
      "a": [
       "wouldn't have met",
       "would not have met"
@@ -2813,7 +2821,7 @@
     },
     {
      "k": "t",
-     "s": "The tickets ___ (already / sell) out. (has / have …)",
+     "s": "The tickets ___ (already / sell — Present Perfect Passive) out.",
      "a": [
       "have already been sold",
       "'ve already been sold"
@@ -2822,7 +2830,7 @@
     },
     {
      "k": "t",
-     "s": "The new hospital ___ (open) next year. (will …)",
+     "s": "The new hospital ___ (open — Future Passive) next year.",
      "a": [
       "will be opened"
      ],
@@ -3386,12 +3394,14 @@
    "t": "Gerund and infinitive",
    "s": "enjoy doing чи want to do",
    "rule": [
-    "Після деяких дієслів стоїть форма на -ing: enjoy, finish, avoid, mind, suggest, keep, practise, consider, miss, imagine, admit, deny, can't stand, give up, put off. I enjoy cooking. Would you mind waiting?",
-    "Після інших — to + дієслово: want, decide, hope, plan, agree, refuse, promise, manage, afford, learn, expect, offer, seem, would like, would love. I decided to stay. She managed to finish.",
-    "Після прийменників — завжди -ing: interested in learning, good at swimming, tired of waiting, before leaving, after eating, without saying, instead of going, look forward to seeing (to тут прийменник!). Дієслово в ролі підмета — теж -ing: Swimming is good for you.",
-    "Після прикметників і для мети — to: It's easy to learn. I'm happy to help. I went out to buy bread.",
-    "Після like, love, hate, prefer, start, begin, continue можна і так, і так майже без різниці: I like reading / I like to read. Але would like — тільки to: I'd like to go.",
-    "Деякі дієслова змінюють значення: stop smoking (кинути палити) / stop to smoke (зупинитися, щоб покурити); remember locking (пам'ятаю, що замкнула) / remember to lock (не забути замкнути); forget meeting / forget to call; try opening (спробувати як варіант) / try to open (намагатися); regret saying (шкодую, що сказала)."
+    "# Що таке Gerund і Infinitive\nGerund — дієслово з -ing, яке працює як іменник. Infinitive — дієслово з to (to swim) або без to (swim) після модальних.\n→ Swimming is good for you. | Плавання корисне для здоров'я.\n→ I want to swim. | Я хочу поплавати.",
+    "# Gerund (V-ing): після цих дієслів\nenjoy, finish, avoid, mind, suggest, keep, practise, consider, miss, imagine, admit, deny, can't stand, give up, put off.\n→ I enjoy cooking. | Я люблю готувати.\n→ Would you mind waiting? | Ви не проти почекати?",
+    "# Gerund (V-ing): після прийменників і як підмет\nПісля прийменника завжди -ing: interested in, good at, tired of, before, after, without, instead of.\n→ She's good at swimming. | Вона добре плаває.\n→ Before leaving, call me. | Перед від'їздом зателефонуй мені.\nУ look forward to і be used to слово to — це прийменник, тому після нього теж -ing.\n→ I look forward to seeing you. | Чекаю на зустріч із тобою.\nДієслово в ролі підмета теж -ing.\n→ Learning languages takes time. | Вивчення мов потребує часу.",
+    "# Infinitive (to + V): після цих дієслів\nwant, decide, hope, plan, agree, refuse, promise, manage, afford, learn, expect, offer, seem, would like, would love.\n→ I decided to stay. | Я вирішила залишитися.\n→ She managed to finish. | Їй вдалося закінчити.",
+    "# Infinitive (to + V): мета й прикметники\nМета («щоб»):\n→ I went out to buy bread. | Я вийшла купити хліба.\nПісля прикметників:\n→ It's easy to learn. | Це легко вивчити.\n→ I'm happy to help. | Я рада допомогти.",
+    "# Bare infinitive (без to)\nПісля модальних дієслів (can, must, should, might, will) і після make / let.\n→ You must go. | Ти маєш іти.\n→ She made me laugh. | Вона мене розсмішила.\n→ Let me help. | Дозволь мені допомогти.",
+    "# Обидві форми, значення майже те саме\nlike, love, hate, prefer, start, begin, continue.\n→ I like reading. / I like to read. | Я люблю читати.\nАле would like — тільки з to.\n→ I'd like to go. | Я хотіла б піти.",
+    "# Значення змінюється\nstop — припинити дію чи зупинитися заради неї:\n→ He stopped smoking. | Він кинув палити.\n→ He stopped to smoke. | Він зупинився, щоб покурити.\nremember / forget — минуле чи майбутня дія:\n→ I remember locking the door. | Пам'ятаю, що замкнула двері.\n→ Remember to lock the door. | Не забудь замкнути двері.\ntry — спробувати як варіант чи намагатися:\n→ Try opening the window. | Спробуй відчинити вікно.\n→ I tried to open it. | Я намагалася його відчинити.\nregret — шкодувати про зроблене чи з жалем повідомляти:\n→ I regret saying that. | Шкодую, що це сказала."
    ],
    "ex": [
     [
@@ -3737,12 +3747,14 @@
      "w": "enough + іменник."
     },
     {
-     "k": "t",
-     "s": "Her English is as ___ (good) as mine.",
-     "a": [
-      "good"
-     ],
-     "w": "as + базова форма + as."
+     "k": "p",
+     "s": "Her English is as ___ as mine.",
+     "w": "as + базова форма + as.",
+     "o": [
+      "good",
+      "better",
+      "best"
+     ]
     },
     {
      "k": "t",
