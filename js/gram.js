@@ -38,6 +38,8 @@ const INT = [1, 2, 4, 8, 16, 32];
 const MASTER = 3;
 const PER = 8;
 const MIX = 10;
+const MIX_PER = 5;
+const MIX_TOPICS = 8;
 const TEST = 20;
 const FINAL = 30;
 
@@ -209,12 +211,12 @@ async function dropAi(q, btn) {
 }
 
 function startMix() {
-  const due = TOPICS.filter((t) => gramStatus(t.id) === 'due');
+  const due = TOPICS.filter((t) => gramStatus(t.id) === 'due').sort((x, y) => String(recOf(x.id).d).localeCompare(String(recOf(y.id).d))).slice(0, MIX_TOPICS);
   if (!due.length) return;
-  const per = Math.max(2, Math.ceil(MIX / due.length));
+  const per = due.length > 2 ? MIX_PER : Math.ceil(MIX / due.length);
   let items = [];
   due.forEach((t) => { items = items.concat(shuffle(bankOf(t)).slice(0, per).map((q) => prepare(t, q))); });
-  quiz = { items: shuffle(items).slice(0, Math.max(MIX, due.length * 2)), i: 0, res: [], tid: '', ans: null, shown: Date.now() };
+  quiz = { items: shuffle(items), i: 0, res: [], tid: '', ans: null, shown: Date.now() };
   view = 'quiz';
   render();
 }
