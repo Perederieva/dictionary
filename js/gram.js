@@ -528,8 +528,29 @@ function ruleBlock(p) {
   return box;
 }
 
-function pdfLink(url) {
-  return el('a', { class: 'btn gpdf', href: url, target: '_blank', rel: 'noopener', text: 'Відкрити PDF-шпаргалку' });
+function closeSheet() {
+  const s = document.getElementById('gSheet');
+  if (s) s.remove();
+  document.body.classList.remove('sheet-open');
+}
+
+function openSheet(v) {
+  closeSheet();
+  const close = el('button', { type: 'button', class: 'btn sheet-close', text: 'Закрити ✕' });
+  close.addEventListener('click', closeSheet);
+  const body = el('div', { class: 'sheet-body' }, v.pages.map((src) => el('img', { class: 'sheet-img', src: src, alt: v.t })));
+  const box = el('div', { class: 'sheet', id: 'gSheet', role: 'dialog', 'aria-label': v.t }, el('div', { class: 'sheet-bar' }, el('span', { class: 'sheet-t', text: v.t }), close), body);
+  document.body.append(box);
+  document.body.classList.add('sheet-open');
+  body.scrollTop = 0;
+}
+
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+
+function pdfLink(v) {
+  const b = el('button', { type: 'button', class: 'btn gpdf', text: 'Відкрити шпаргалку (PDF)' });
+  b.addEventListener('click', () => openSheet(v));
+  return b;
 }
 
 function foldBlock(r) {

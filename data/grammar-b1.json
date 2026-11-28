@@ -3563,7 +3563,13 @@
      "w": "suggest + -ing."
     }
    ],
-   "pdf": "data/gerund-infinitive-cheat-sheet.pdf"
+   "pdf": {
+    "t": "Gerund & Infinitive",
+    "pages": [
+     "data/gerund-infinitive-1.png",
+     "data/gerund-infinitive-2.png"
+    ]
+   }
   },
   {
    "id": "comp",
@@ -7661,7 +7667,13 @@
    {
     "id": "gi",
     "t": "Gerund і infinitive: списки дієслів",
-    "pdf": "data/gerund-infinitive-cheat-sheet.pdf"
+    "pdf": {
+     "t": "Gerund & Infinitive",
+     "pages": [
+      "data/gerund-infinitive-1.png",
+      "data/gerund-infinitive-2.png"
+     ]
+    }
    }
   ],
   "rules": [
