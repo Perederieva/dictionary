@@ -1,7 +1,7 @@
 import { $, today } from './util.js';
 import { norm } from './text.js';
 import { api } from './api.js';
-import { state, flush, load, markSettings } from './store.js';
+import { state, flush, load, markSettings, updateCard } from './store.js';
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 let hooks = { onDone: () => {} };
@@ -69,19 +69,34 @@ async function restore(data, onProgress) {
   }
   await flush();
   const seen = new Set(state.cards.map((c) => norm(c.en)));
+  const byKey = new Map(state.cards.map((c) => [norm(c.en), c]));
   const extras = [];
   const fresh = [];
+  const recase = [];
   let skipped = 0;
   data.cards.forEach((c) => {
     if (!c || !okStr(c.en, 200) || !okStr(c.uk, 300)) return;
     const k = norm(c.en);
     if (seen.has(k)) {
-      skipped++;
+      const old = byKey.get(k);
+      const en = c.en.trim();
+      const uk = c.uk.trim();
+      const caseOnly = (a, b) => a !== b && a.toLowerCase() === b.toLowerCase();
+      if (old && old.en.trim().toLowerCase() === en.toLowerCase() && (caseOnly(old.en.trim(), en) || caseOnly(old.uk.trim(), uk)) && old.uk.trim().toLowerCase() === uk.toLowerCase()) {
+        recase.push({ old: old, en: en, uk: uk });
+      } else {
+        skipped++;
+      }
       return;
     }
     seen.add(k);
     fresh.push(c);
   });
+  for (let i = 0; i < recase.length; i++) {
+    if (i % 10 === 0) onProgress('Оновлюю регістр: ' + i + ' з ' + recase.length + '…');
+    const r = recase[i];
+    await updateCard(r.old.id, { en: r.en, uk: r.uk, ex: r.old.ex || '', kind: r.old.kind, tags: r.old.raw || r.old.tags || [], ipa: r.old.ipa || '' });
+  }
   const patches = [];
   for (let i = 0; i < fresh.length; i += 200) {
     onProgress('Додаю слова: ' + Math.min(i + 200, fresh.length) + ' з ' + fresh.length + '…');
@@ -128,7 +143,7 @@ async function restore(data, onProgress) {
     if (n > (state.log[day] || 0)) await api.saveLog(state.key, day, Math.min(n, 100000));
   }
   await load(state.key);
-  return { added: fresh.length, skipped: skipped };
+  return { added: fresh.length, skipped: skipped, updated: recase.length };
 }
 
 export function bindBackup() {
@@ -153,7 +168,7 @@ export function bindBackup() {
     $('backupLoad').classList.add('busy');
     try {
       const r = await restore(data, (t) => { msg.textContent = t; });
-      msg.textContent = 'Готово. Додано слів: ' + r.added + (r.skipped ? ', уже були: ' + r.skipped : '') + '.';
+      msg.textContent = 'Готово. Додано слів: ' + r.added + (r.updated ? ', оновлено регістр: ' + r.updated : '') + (r.skipped ? ', уже були: ' + r.skipped : '') + '.';
       hooks.onDone();
     } catch (e) {
       msg.textContent = e.code === 'network' ? 'Немає з\'єднання. Спробуй ще раз.' : 'Не вдалося відновити. Частину слів могло бути додано, спробуй ще раз: дублікати пропустяться.';
