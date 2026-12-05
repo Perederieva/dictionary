@@ -743,3 +743,16 @@ body.sheet-open { overflow: hidden; }
 .sheet-close { min-height: 44px; padding: 0 16px; }
 .sheet-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px 8px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; touch-action: pan-x pan-y pinch-zoom; }
 .sheet-img { width: 100%; height: auto; border-radius: 8px; background: #fff; box-shadow: var(--shadow-sm); }
+
+.fkick { align-self: flex-start; font-size: .6875rem; font-weight: 700; letter-spacing: .06em; padding: 2px 8px; border-radius: 6px; background: var(--accent-tint); color: var(--accent); }
+.fkick-i { background: var(--ok-bg); color: var(--ok); }
+.fkick-t { background: var(--sunken); color: var(--bad); }
+.fkick-p { box-shadow: inset 0 0 0 1px var(--edge2); background: transparent; color: var(--muted2); }
+.fkick-q { background: var(--ink); color: var(--panel); }
+.fold .fw-big { font-weight: 700; font-size: 1.0625rem; }
+.fold:has(.fkick) { border-left: 4px solid var(--accent); }
+.fold:has(.fkick-i) { border-left-color: var(--ok); }
+.fold:has(.fkick-t) { border-left-color: var(--bad); }
+.fold:has(.fkick-p) { border-left-color: var(--muted2); }
+.fold:has(.fkick-q) { border-left-color: var(--ink); }
+.fold .trow .tr-l:last-child:not(:nth-child(2)) { font-weight: 500; }

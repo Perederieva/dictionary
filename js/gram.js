@@ -557,7 +557,7 @@ function pdfLink(v) {
 
 function foldBlock(r) {
   return el('details', { class: 'fold' },
-    el('summary', null, el('span', { class: 'fw', text: r.t })),
+    el('summary', null, r.k ? el('span', { class: 'fkick fkick-' + (r.kc || 'g'), text: r.k }) : null, el('span', { class: r.k ? 'fw fw-big' : 'fw', text: r.t })),
     (r.p || []).map((x) => el('p', { class: 'ft' }, rich(x))),
     r.ex && r.ex.length ? el('ul', { class: 'fex', lang: 'en' }, r.ex.map((x) => el('li', { text: x }))) : null,
     r.rows && r.rows.length ? el('ul', { class: 'trows' }, r.rows.map((row) => el('li', { class: 'trow' },
