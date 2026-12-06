@@ -650,6 +650,7 @@ function stripPrompt(v, p) {
 }
 
 function rCheck(v, q) {
+  if (gramCheck(v, q.a.map((x) => q.p.replace('___', x)))) return true;
   if (gramCheck(stripPrompt(v, q.p), q.a)) return true;
   const pre = bare(q.p.split('___')[0]);
   const n = pre ? pre.split(' ').length : 0;
@@ -787,6 +788,7 @@ function renderQuiz() {
     const head = a.ok ? 'Правильно.' : a.given ? 'Не зовсім.' : 'Правильна відповідь:';
     const showRight = !a.ok && (q.k === 'p' || q.k === 't' || q.k === 'o' || q.k === 'r');
     kids.push(el('div', { class: 'verdict gverd ' + (a.ok ? 'ok' : 'bad') },
+      !a.ok && a.given && (q.k === 't' || q.k === 'r' || q.k === 'o') ? el('p', { class: 'gmine' }, 'Твоя відповідь: ', el('b', { lang: 'en', text: a.given })) : null,
       el('p', null, el('b', { text: head }), showRight ? ' ' : '', showRight && a.given ? 'Правильно: ' : '', showRight ? el('b', { lang: 'en', text: right }) : ''),
       q.w ? el('p', { class: 'gwhy', text: q.w }) : null
     ));

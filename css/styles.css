@@ -756,3 +756,5 @@ body.sheet-open { overflow: hidden; }
 .fold:has(.fkick-p) { border-left-color: var(--muted2); }
 .fold:has(.fkick-q) { border-left-color: var(--ink); }
 .fold .trow .tr-l:last-child:not(:nth-child(2)) { font-weight: 500; }
+.gverd .gmine { margin: 0 0 6px; font-size: .9375rem; color: var(--muted2); word-break: break-word; }
+.gverd .gmine b { color: var(--ink); font-weight: 600; }
