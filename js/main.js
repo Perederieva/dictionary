@@ -5,7 +5,7 @@ import { state, load, seedIfNeeded, flush, hasDirty, setSyncHandler, activeCards
 import { initBackup, bindBackup } from './backup.js';
 import { getPrefs, setPref, clearPrefs } from './prefs.js';
 import { mountPush } from './push.js';
-import { initLearn, bindLearn, buildQueue, refreshIfWordsChanged, renderLearn, renderControls, renderHeader, setWordsChanged } from './learn.js';
+import { initLearn, bindLearn, buildQueue, restoreSession, refreshIfWordsChanged, renderLearn, renderControls, renderHeader, setWordsChanged } from './learn.js';
 import { initLists, bindLists, renderWords, renderLearned, setAddOpen } from './lists.js';
 import { bindAccess, renderAccess, linkFor, bindTheme } from './access.js';
 import { initTeacher, bindTeacher, renderTeacher } from './teacher.js';
@@ -172,7 +172,7 @@ async function startApp(key) {
   document.body.classList.toggle('has-nav', student);
   if (student) {
     bindStudent();
-    buildQueue();
+    if (!restoreSession()) buildQueue();
     renderControls();
     renderHeader();
     const saved = getPrefs().tab;
@@ -205,6 +205,8 @@ async function resume(force) {
   if (!force && !newDay && !away) return;
   if (document.querySelector('form.edit')) return;
   resuming = true;
+  const dayChanged = today() !== lastDay;
+  const sigBefore = cardsSig();
   lastDay = today();
   try {
     if (hasDirty()) await flush();
@@ -213,13 +215,17 @@ async function resume(force) {
   resuming = false;
   setSync(state.offline ? 'offline' : hasDirty() ? 'saving' : 'saved');
   if (state.role === 's') {
-    setWordsChanged();
+    if (dayChanged || sigBefore !== cardsSig()) setWordsChanged();
     renderTabs();
     setTab(tab);
   } else {
     renderHeader();
     renderTeacher();
   }
+}
+
+function cardsSig() {
+  return state.cards.map((c) => [c.id, c.en, c.uk, c.done ? 1 : 0, (c.tags || []).join(',')].join('|')).join('\n');
 }
 
 function bindHello() {

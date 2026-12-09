@@ -124,10 +124,40 @@ export function buildQueue(practice) {
   }
   const q = shuffle(picked).map((x) => ({ id: x.c.id, d: x.d, m: assignMode(x.c) }));
   session = { queue: q, total: q.length, cleared: 0, wrong: 0, ran: false, practice: !!practice, hard: practice === 'hard', auto: 0 };
+  saveSession();
   board = null;
   build = null;
   flipped = false;
   pending = null;
+}
+
+const SES_KEY = 'slovnychok.session';
+
+function saveSession() {
+  try {
+    if (session.practice || session.ran) {
+      localStorage.removeItem(SES_KEY);
+      return;
+    }
+    localStorage.setItem(SES_KEY, JSON.stringify({ day: today(), dir: state.settings.dir, s: session }));
+  } catch (e) { }
+}
+
+export function restoreSession() {
+  try {
+    const v = JSON.parse(localStorage.getItem(SES_KEY) || 'null');
+    if (!v || v.day !== today() || v.dir !== state.settings.dir || !v.s || !Array.isArray(v.s.queue) || !v.s.queue.length || v.s.practice || v.s.ran) return false;
+    const q = v.s.queue.filter((x) => state.cards.some((c) => c.id === x.id && !c.done));
+    if (!q.length) return false;
+    session = { queue: q, total: Math.max(v.s.total - (v.s.queue.length - q.length), q.length), cleared: v.s.cleared || 0, wrong: v.s.wrong || 0, ran: false, practice: false, hard: false, auto: v.s.auto || 0 };
+    board = null;
+    build = null;
+    flipped = false;
+    pending = null;
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 export function refreshIfWordsChanged() {
@@ -184,6 +214,7 @@ function applyGrade(item, c, g) {
     session.cleared++;
   }
   if (!session.queue.length) session.ran = true;
+  saveSession();
 }
 
 function grade(g) {
