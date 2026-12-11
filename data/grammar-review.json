@@ -1565,6 +1565,664 @@
      ]
     }
    ]
+  },
+  {
+   "id": "r-exam",
+   "g": "all",
+   "t": "Екзамен B1",
+   "sub": "6 частин, 78 завдань, усі теми",
+   "parts": [
+    {
+     "k": "gap",
+     "name": "Текст 1: часи",
+     "title": "Встав слова в текст (часи). Де є слово в дужках, постав його у потрібну форму",
+     "text": "When I {1} a child, we {2} in a small village. Every summer we {3} to my grandmother's, and my brother and I {4} in the river all day. I {5} one particular day: while we {6}, it suddenly started to rain. By the time we {7} home, we {8} completely wet. Now I live in Kyiv. I {9} here since 2018, and this year I {10} for a new exam. I {11} it in March, so I {12} very busy then. By next summer I {13} it, and I probably {14} my village again.",
+     "gaps": [
+      {
+       "a": [
+        "was"
+       ],
+       "h": "be",
+       "g": "past"
+      },
+      {
+       "a": [
+        "lived",
+        "used to live",
+        "were living"
+       ],
+       "h": "live",
+       "g": "past"
+      },
+      {
+       "a": [
+        "went",
+        "would go",
+        "used to go"
+       ],
+       "h": "go",
+       "g": "past"
+      },
+      {
+       "a": [
+        "played",
+        "would play",
+        "used to play",
+        "were playing"
+       ],
+       "h": "play",
+       "g": "past"
+      },
+      {
+       "a": [
+        "have never forgotten",
+        "will never forget"
+       ],
+       "h": "never / forget",
+       "g": "now"
+      },
+      {
+       "a": [
+        "were swimming"
+       ],
+       "h": "swim",
+       "g": "past"
+      },
+      {
+       "a": [
+        "got"
+       ],
+       "h": "get",
+       "g": "past"
+      },
+      {
+       "a": [
+        "were"
+       ],
+       "h": "be",
+       "g": "past"
+      },
+      {
+       "a": [
+        "have worked",
+        "have been working"
+       ],
+       "h": "work",
+       "g": "now"
+      },
+      {
+       "a": [
+        "am studying",
+        "am going to study"
+       ],
+       "h": "study",
+       "g": "now"
+      },
+      {
+       "a": [
+        "am taking",
+        "am going to take",
+        "will take"
+       ],
+       "h": "take",
+       "g": "fut"
+      },
+      {
+       "a": [
+        "will be",
+        "am going to be"
+       ],
+       "h": "be",
+       "g": "fut"
+      },
+      {
+       "a": [
+        "will have finished"
+       ],
+       "h": "finish",
+       "g": "fut"
+      },
+      {
+       "a": [
+        "will visit",
+        "am going to visit"
+       ],
+       "h": "visit",
+       "g": "fut"
+      }
+     ]
+    },
+    {
+     "k": "gap",
+     "name": "Текст 2: модальні, умовні, пасив",
+     "title": "Встав слова в текст. Де є слово в дужках, постав його у потрібну форму",
+     "text": "My friend Ira {1} work on Saturdays, so she {2} sleep late. Yesterday she told me that she {3} to a concert the night before. The concert hall, {4} was built in 1950, {5} at the moment. If I {6} a ticket, I would go with her. She says I {7} come if I want to, but I can't: I {8} late tomorrow. I wish I {9} my boss to finish the report. If I {10} earlier, I {11}. Ira asked me {12} I could join her next time. There aren't {13} tickets left, but I think we {14} some online.",
+     "gaps": [
+      {
+       "a": [
+        "doesn't have to",
+        "does not have to"
+       ],
+       "h": "not / have to",
+       "g": "modal"
+      },
+      {
+       "a": [
+        "can",
+        "could",
+        "is able to"
+       ],
+       "g": "modal"
+      },
+      {
+       "a": [
+        "had gone"
+       ],
+       "h": "go",
+       "g": "voice"
+      },
+      {
+       "a": [
+        "which"
+       ],
+       "g": "build"
+      },
+      {
+       "a": [
+        "is being renovated"
+       ],
+       "h": "renovate",
+       "g": "voice"
+      },
+      {
+       "a": [
+        "had"
+       ],
+       "h": "have",
+       "g": "cond"
+      },
+      {
+       "a": [
+        "can",
+        "may",
+        "could"
+       ],
+       "g": "modal"
+      },
+      {
+       "a": [
+        "am working",
+        "am going to work",
+        "will be working",
+        "will work"
+       ],
+       "h": "work",
+       "g": "fut"
+      },
+      {
+       "a": [
+        "hadn't promised",
+        "had not promised"
+       ],
+       "h": "not / promise",
+       "g": "cond"
+      },
+      {
+       "a": [
+        "had known"
+       ],
+       "h": "know",
+       "g": "cond"
+      },
+      {
+       "a": [
+        "would have refused"
+       ],
+       "h": "refuse",
+       "g": "cond"
+      },
+      {
+       "a": [
+        "if",
+        "whether"
+       ],
+       "g": "voice"
+      },
+      {
+       "a": [
+        "many"
+       ],
+       "g": "words"
+      },
+      {
+       "a": [
+        "will find",
+        "are going to find"
+       ],
+       "h": "find",
+       "g": "fut"
+      }
+     ]
+    },
+    {
+     "k": "match",
+     "name": "Поєднання",
+     "title": "Поєднай початок речення із закінченням",
+     "left": [
+      "I'll call you",
+      "She hasn't been to the gym",
+      "By the time we got there,",
+      "If I were rich,",
+      "He said he",
+      "The cake was",
+      "You must not",
+      "I'm not very good at",
+      "She is the woman",
+      "He's much"
+     ],
+     "right": [
+      "as soon as I get home.",
+      "since she broke her leg.",
+      "the concert had already begun.",
+      "I would travel the world.",
+      "would be late.",
+      "eaten before we arrived.",
+      "use your phone in the exam.",
+      "remembering names.",
+      "whose car was stolen.",
+      "more experienced than me.",
+      "for she was ill.",
+      "if I would have time."
+     ],
+     "ans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "k": "mix",
+     "name": "Вибір",
+     "title": "Обери правильний варіант (одне речення — різні теми)",
+     "items": [
+      {
+       "s": "Listen! Somebody ___ in the next room.",
+       "o": [
+        "is singing",
+        "sings",
+        "has sung",
+        "sang"
+       ],
+       "w": "Listen! — дія відбувається зараз, Present Continuous.",
+       "g": "now"
+      },
+      {
+       "s": "I ___ here since nine o'clock.",
+       "o": [
+        "have been waiting",
+        "wait",
+        "am waiting",
+        "waited"
+       ],
+       "w": "since + момент — дія тривала до зараз, Present Perfect Continuous.",
+       "g": "now"
+      },
+      {
+       "s": "By the time the police arrived, the thief ___.",
+       "o": [
+        "had escaped",
+        "was escaping",
+        "has escaped",
+        "would escape"
+       ],
+       "w": "Раніша дія перед моментом у минулому — Past Perfect.",
+       "g": "past"
+      },
+      {
+       "s": "When I was young, I ___ football every Saturday.",
+       "o": [
+        "used to play",
+        "was used to play",
+        "would to play",
+        "am used to play"
+       ],
+       "w": "Повторювана дія в минулому — used to + V.",
+       "g": "past"
+      },
+      {
+       "s": "I promise I ___ you tomorrow.",
+       "o": [
+        "will call",
+        "am calling",
+        "call",
+        "will be called"
+       ],
+       "w": "Обіцянка — will.",
+       "g": "fut"
+      },
+      {
+       "s": "This time next month I ___ in Italy.",
+       "o": [
+        "will be working",
+        "will work",
+        "am working",
+        "work"
+       ],
+       "w": "Дія буде в процесі в певний момент у майбутньому — Future Continuous.",
+       "g": "fut"
+      },
+      {
+       "s": "Children under twelve ___ enter without an adult.",
+       "o": [
+        "mustn't",
+        "don't have to",
+        "needn't",
+        "can"
+       ],
+       "w": "Заборона — mustn't.",
+       "g": "modal"
+      },
+      {
+       "s": "He ___ be at home. His car isn't outside.",
+       "o": [
+        "can't",
+        "must",
+        "has to",
+        "should"
+       ],
+       "w": "Висновок, що це малоймовірно — can't.",
+       "g": "modal"
+      },
+      {
+       "s": "If I ___ more time, I would help you.",
+       "o": [
+        "had",
+        "have",
+        "will have",
+        "would have"
+       ],
+       "w": "Second Conditional: if + Past Simple.",
+       "g": "cond"
+      },
+      {
+       "s": "If we had left earlier, we ___ the train.",
+       "o": [
+        "wouldn't have missed",
+        "wouldn't miss",
+        "won't miss",
+        "didn't miss"
+       ],
+       "w": "Third Conditional: would have + V3.",
+       "g": "cond"
+      },
+      {
+       "s": "I wish I ___ a car, then I could drive to work.",
+       "o": [
+        "had",
+        "have",
+        "would have",
+        "will have"
+       ],
+       "w": "wish про теперішнє — Past Simple.",
+       "g": "cond"
+      },
+      {
+       "s": "The Mona Lisa ___ by Leonardo da Vinci.",
+       "o": [
+        "was painted",
+        "painted",
+        "is painting",
+        "has painted"
+       ],
+       "w": "Пасив у минулому: was + V3.",
+       "g": "voice"
+      },
+      {
+       "s": "She asked me where ___.",
+       "o": [
+        "I was going",
+        "was I going",
+        "did I go",
+        "am I going"
+       ],
+       "w": "У непрямому питанні прямий порядок слів.",
+       "g": "voice"
+      },
+      {
+       "s": "He told me ___ late.",
+       "o": [
+        "not to be",
+        "don't be",
+        "to not been",
+        "not be"
+       ],
+       "w": "Наказ у непрямій мові — not to + V.",
+       "g": "voice"
+      },
+      {
+       "s": "I'd like to know ___ the museum opens.",
+       "o": [
+        "what time",
+        "when does",
+        "that",
+        "who"
+       ],
+       "w": "Непряме питання: what time + прямий порядок.",
+       "g": "build"
+      },
+      {
+       "s": "He suggested ___ a taxi.",
+       "o": [
+        "taking",
+        "to take",
+        "take",
+        "that took"
+       ],
+       "w": "suggest + V-ing.",
+       "g": "build"
+      },
+      {
+       "s": "You're coming to the party, ___?",
+       "o": [
+        "aren't you",
+        "don't you",
+        "are you",
+        "won't you"
+       ],
+       "w": "Позитивне речення — заперечний question tag.",
+       "g": "build"
+      },
+      {
+       "s": "This is ___ best pizza I've ever had.",
+       "o": [
+        "the",
+        "a",
+        "an",
+        "no article"
+       ],
+       "w": "Найвищий ступінь — the.",
+       "g": "words"
+      },
+      {
+       "s": "We haven't got ___ time.",
+       "o": [
+        "much",
+        "many",
+        "a few",
+        "few"
+       ],
+       "w": "Незлічуване в запереченні — much.",
+       "g": "words"
+      },
+      {
+       "s": "Her English is ___ than mine.",
+       "o": [
+        "better",
+        "more good",
+        "best",
+        "the better"
+       ],
+       "w": "Вищий ступінь good — better.",
+       "g": "words"
+      }
+     ]
+    },
+    {
+     "k": "extra",
+     "name": "Зайве слово",
+     "title": "У кожному рядку одне зайве слово. Натисни на нього",
+     "lines": [
+      {
+       "s": "She has been worked at the bank since 2019.",
+       "x": "been"
+      },
+      {
+       "s": "If I had more time, I would to learn Spanish.",
+       "x": "to"
+      },
+      {
+       "s": "The letter was been written by my brother.",
+       "x": "been"
+      },
+      {
+       "s": "He asked me that where I was going.",
+       "x": "that"
+      },
+      {
+       "s": "She didn't used to like coffee.",
+       "x": "didn't"
+      },
+      {
+       "s": "She is much more taller than her sister.",
+       "x": "more"
+      },
+      {
+       "s": "I am going to will visit my aunt next week.",
+       "x": "will"
+      },
+      {
+       "s": "You mustn't to park here.",
+       "x": "to"
+      },
+      {
+       "s": "They have lived in London for since 2015.",
+       "x": "for"
+      },
+      {
+       "s": "The man who he lives next door is a doctor.",
+       "x": "he"
+      }
+     ]
+    },
+    {
+     "k": "key",
+     "name": "Перефразування",
+     "title": "Заверши друге речення, використавши задане слово. Від двох до п'яти слів",
+     "items": [
+      {
+       "s1": "I started learning English five years ago.",
+       "key": "FOR",
+       "s2": "I ___ five years.",
+       "a": [
+        "have been learning English for",
+        "have learned English for"
+       ],
+       "g": "now"
+      },
+      {
+       "s1": "I'm sorry I didn't call you yesterday.",
+       "key": "WISH",
+       "s2": "I ___ called you yesterday.",
+       "a": [
+        "wish I had",
+        "wish I'd"
+       ],
+       "g": "cond"
+      },
+      {
+       "s1": "It isn't necessary for you to come.",
+       "key": "HAVE",
+       "s2": "You ___ come.",
+       "a": [
+        "don't have to",
+        "do not have to"
+       ],
+       "g": "modal"
+      },
+      {
+       "s1": "People say he is very rich.",
+       "key": "SAID",
+       "s2": "He ___ very rich.",
+       "a": [
+        "is said to be"
+       ],
+       "g": "voice"
+      },
+      {
+       "s1": "'Where do you live?' she asked me.",
+       "key": "WHERE",
+       "s2": "She asked me ___.",
+       "a": [
+        "where I lived"
+       ],
+       "g": "voice"
+      },
+      {
+       "s1": "Somebody stole my wallet yesterday.",
+       "key": "STOLEN",
+       "s2": "My wallet ___ yesterday.",
+       "a": [
+        "was stolen"
+       ],
+       "g": "voice"
+      },
+      {
+       "s1": "I'm sure she isn't at home.",
+       "key": "CAN'T",
+       "s2": "She ___ at home.",
+       "a": [
+        "can't be",
+        "cannot be"
+       ],
+       "g": "modal"
+      },
+      {
+       "s1": "Swimming is my favourite activity.",
+       "key": "ENJOY",
+       "s2": "I ___ more than anything else.",
+       "a": [
+        "enjoy swimming"
+       ],
+       "g": "build"
+      },
+      {
+       "s1": "The film was so boring that we left.",
+       "key": "SUCH",
+       "s2": "It ___ film that we left.",
+       "a": [
+        "was such a boring"
+       ],
+       "g": "build"
+      },
+      {
+       "s1": "Maybe he will call tomorrow.",
+       "key": "MIGHT",
+       "s2": "He ___ tomorrow.",
+       "a": [
+        "might call"
+       ],
+       "g": "modal"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

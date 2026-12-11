@@ -249,6 +249,7 @@ const revHelpers = () => ({
   shuffle: shuffle,
   gramCheck: gramCheck,
   message: aiMessage,
+  groupName: (id) => (GROUPS.find((g) => g.id === id) || { t: id }).t,
   explain: (info) => withRetry((sg) => aiExplain({ en: String(info.shown).slice(0, 200), uk: '', ex: '' }, { expected: info.expected, answer: info.answer, shown: info.shown }, sg), null, null)
 });
 
@@ -406,7 +407,7 @@ function renderList() {
     const r = tests()['r:' + set.id];
     const b = el('button', { type: 'button', class: 'gitem gtest', 'data-review': set.id },
       el('span', { class: 'gnum gtn', text: '▦' }),
-      el('span', { class: 'gtxt' }, el('span', { class: 'gt', text: set.t }), el('span', { class: 'gs', text: 'текст, пари, вибір' + (r ? ' · найкраще ' + r.best + '%' : '') }))
+      el('span', { class: 'gtxt' }, el('span', { class: 'gt', text: set.t }), el('span', { class: 'gs', text: (set.sub || 'текст, пари, вибір') + (r ? ' · найкраще ' + r.best + '%' : '') }))
     );
     if (r) b.append(el('span', { class: 'gst', 'data-s': r.best >= 80 ? 'done' : 'learn', text: r.last + '%' }));
     b.addEventListener('click', () => openReview(set.id));
@@ -420,7 +421,7 @@ function renderList() {
       el('ol', { class: 'glist' }, ts.map(item), testItem(g.id, 'Тест: ' + g.t, TEST), REVIEW.filter((x) => x.g === g.id).map(reviewItem))
     ));
   });
-  kids.push(el('section', { class: 'group' }, el('h3', { text: 'Підсумок рівня ' + LEVEL }), el('ol', { class: 'glist' }, testItem('all', 'Підсумковий тест ' + LEVEL, FINAL))));
+  kids.push(el('section', { class: 'group' }, el('h3', { text: 'Підсумок рівня ' + LEVEL }), el('ol', { class: 'glist' }, testItem('all', 'Підсумковий тест ' + LEVEL, FINAL), REVIEW.filter((x) => x.g === 'all').map(reviewItem))));
   kids.push(el('section', { class: 'group gcheat' },
     el('h3', { text: 'Шпаргалка' }),
     el('p', { class: 'note', text: 'Дрібні правила поза темами: правопис, прийменники і списки дієслів з V-ing та to + V.' }),

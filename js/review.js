@@ -1,5 +1,5 @@
-const LET = 'ABCDEFGHIJ';
-const PARTS = { gap: 'Встав слова в текст', match: 'Поєднай половинки речень', mix: 'Обери правильний варіант' };
+const LET = 'ABCDEFGHIJKLMNOP';
+const PARTS = { gap: 'Встав слова в текст', match: 'Поєднай половинки речень', mix: 'Обери правильний варіант', extra: 'Знайди зайве слово', key: 'Перефразуй із заданим словом' };
 
 let rv = null;
 
@@ -30,6 +30,8 @@ function prep(p, h) {
   if (p.k === 'mix') {
     return { items: p.items.map((q) => ({ q: q, opts: h.shuffle(q.o.map((t, i) => ({ t: t, ok: i === 0 }))), given: null })), exp: {}, busy: {} };
   }
+  if (p.k === 'extra') return { pick: p.lines.map(() => -1), res: null, exp: {}, busy: {} };
+  if (p.k === 'key') return { vals: p.items.map(() => ''), res: null, exp: {}, busy: {} };
   return { vals: p.gaps.map(() => ''), res: null, exp: {}, busy: {} };
 }
 
@@ -165,10 +167,85 @@ function mixPart(p, d, h, rerender) {
   });
 }
 
+function extraIdx(l) {
+  const w = l.s.split(/\s+/);
+  return l.i !== undefined ? l.i : w.indexOf(l.x);
+}
+
+function extraPart(p, d, h, rerender, kids) {
+  const { el } = h;
+  p.lines.forEach((l, n) => {
+    const words = l.s.split(/\s+/);
+    const right = extraIdx(l);
+    const row = el('div', { class: 'box gcard rextra' }, el('span', { class: 'rnum2', text: String(n + 1) }));
+    const toks = el('div', { class: 'gtoks', lang: 'en' }, words.map((w, i) => {
+      const b = el('button', { type: 'button', class: 'bw', text: w });
+      if (d.res) {
+        b.disabled = true;
+        if (i === right) b.classList.add('ok');
+        else if (d.pick[n] === i) b.classList.add('bad');
+      } else {
+        if (d.pick[n] === i) b.classList.add('pick');
+        b.addEventListener('click', () => { d.pick[n] = d.pick[n] === i ? -1 : i; rerender(); });
+      }
+      return b;
+    }));
+    row.append(toks);
+    if (d.res && !d.res[n]) row.append(explainBox(h, d, 'e' + n, { shown: l.s, expected: 'Зайве слово: ' + words[right], answer: d.pick[n] >= 0 ? 'Зайве слово: ' + words[d.pick[n]] : '' }, rerender));
+    kids.push(row);
+  });
+}
+
+function checkExtra(p, d) {
+  d.res = p.lines.map((l, n) => d.pick[n] === extraIdx(l));
+  return d.res.filter(Boolean).length;
+}
+
+function keyPart(p, d, h, rerender, kids) {
+  const { el } = h;
+  p.items.forEach((q, n) => {
+    const card = el('div', { class: 'box gcard rkey' });
+    card.append(el('p', { class: 'gq', lang: 'en', text: q.s1 }), el('p', { class: 'rkw', text: q.key }));
+    const parts = q.s2.split('___');
+    const gapEl = d.res
+      ? el('span', { class: 'rgap' }, el('span', { class: d.res[n] ? 'rok' : 'rbad', text: d.vals[n] || '—' }), d.res[n] ? null : [' ', el('b', { class: 'gfill', text: q.a[0] })])
+      : (() => {
+        const inp = el('input', { type: 'text', class: 'rin rinw', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Відповідь ' + (n + 1), value: d.vals[n] });
+        inp.addEventListener('input', () => { d.vals[n] = inp.value; });
+        return inp;
+      })();
+    card.append(el('p', { class: 'gq', lang: 'en' }, parts[0], gapEl, parts[1] || ''));
+    if (d.res && !d.res[n]) card.append(explainBox(h, d, 'k' + n, { shown: q.s1 + ' → ' + q.s2 + ' (' + q.key + ')', expected: q.a[0], answer: d.vals[n] || '' }, rerender));
+    kids.push(card);
+  });
+}
+
+function checkKey(p, d, h) {
+  d.res = p.items.map((q, n) => h.gramCheck(d.vals[n], q.a) === true);
+  return d.res.filter(Boolean).length;
+}
+
+function tally(set) {
+  const by = {};
+  const add = (g, ok) => {
+    if (!g) return;
+    const x = by[g] || (by[g] = { r: 0, n: 0 });
+    x.n++;
+    if (ok) x.r++;
+  };
+  set.parts.forEach((p, i) => {
+    const d = rv.data[i];
+    if (p.k === 'gap') p.gaps.forEach((g, n) => add(g.g, d.res && d.res[n]));
+    else if (p.k === 'key') p.items.forEach((q, n) => add(q.g, d.res && d.res[n]));
+    else if (p.k === 'mix') d.items.forEach((x) => add(x.q.g, x.given !== null && x.opts.find((o) => o.ok).t === x.given));
+  });
+  return by;
+}
+
 function partScore(i) {
   const p = rv.set.parts[i];
   const d = rv.data[i];
-  if (p.k === 'gap' || p.k === 'match') return { r: d.res ? d.res.filter(Boolean).length : 0, n: d.res ? d.res.length : (p.k === 'gap' ? p.gaps.length : p.left.length) };
+  if (p.k === 'gap' || p.k === 'match' || p.k === 'extra' || p.k === 'key') return { r: d.res ? d.res.filter(Boolean).length : 0, n: d.res ? d.res.length : (p.k === 'gap' ? p.gaps.length : p.k === 'match' ? p.left.length : p.k === 'extra' ? p.lines.length : p.items.length) };
   return { r: d.items.filter((x) => x.given !== null && x.opts.find((o) => o.ok).t === x.given).length, n: d.items.length };
 }
 
@@ -191,7 +268,7 @@ export function renderReview(rerender, hooks) {
       const s = partScore(i);
       r += s.r;
       n += s.n;
-      return el('li', null, el('span', { text: PARTS[p.k] }), el('span', { class: 'gst', 'data-s': s.r / s.n >= 0.8 ? 'done' : s.r / s.n >= 0.5 ? 'learn' : 'due', text: s.r + ' з ' + s.n }));
+      return el('li', null, el('span', { text: p.name || PARTS[p.k] }), el('span', { class: 'gst', 'data-s': s.r / s.n >= 0.8 ? 'done' : s.r / s.n >= 0.5 ? 'learn' : 'due', text: s.r + ' з ' + s.n }));
     });
     const pct = Math.round((r / Math.max(n, 1)) * 100);
     kids.push(el('div', { class: 'box gres' },
@@ -200,6 +277,11 @@ export function renderReview(rerender, hooks) {
       el('p', { class: 'gscore' }, el('b', { text: r + ' з ' + n }), ' правильно · ' + pct + '%'),
       el('ul', { class: 'gafter' }, rows)
     ));
+    const by = tally(set);
+    const weak = Object.keys(by).map((g) => ({ g: g, x: by[g] })).sort((a, b) => a.x.r / a.x.n - b.x.r / b.x.n);
+    if (weak.length) {
+      kids.push(el('section', { class: 'group' }, el('h3', { text: 'За групами тем' }), el('ul', { class: 'box gerr gteach' }, weak.map((w) => el('li', null, el('span', { text: h.groupName(w.g) }), el('span', { class: 'gs' }, el('span', { class: 'gst', 'data-s': w.x.r / w.x.n >= 0.8 ? 'done' : w.x.r / w.x.n >= 0.5 ? 'learn' : 'due', text: w.x.r + ' з ' + w.x.n }))))))); 
+    }
     const again = el('button', { type: 'button', class: 'btn', text: 'Ще раз' });
     again.addEventListener('click', hooks.again);
     const back = el('button', { type: 'button', class: 'btn primary', text: 'До тем' });
@@ -242,6 +324,10 @@ export function renderReview(rerender, hooks) {
         })));
       }
     }
+  } else if (p.k === 'extra' || p.k === 'key') {
+    kids.push(el('p', { class: 'gkind rmixh', text: p.title || PARTS[p.k] }));
+    if (p.k === 'extra') extraPart(p, d, h, rerender, kids);
+    else keyPart(p, d, h, rerender, kids);
   } else {
     kids.push(el('p', { class: 'gkind rmixh', text: p.title || PARTS.mix }));
     mixPart(p, d, h, rerender).forEach((x) => kids.push(x));
@@ -258,7 +344,9 @@ export function renderReview(rerender, hooks) {
     go.textContent = 'Перевірити';
     go.addEventListener('click', () => {
       if (p.k === 'gap') checkGap(p, d, h);
-      else checkMatch(p, d);
+      else if (p.k === 'match') checkMatch(p, d);
+      else if (p.k === 'extra') checkExtra(p, d);
+      else checkKey(p, d, h);
       rv.stage = 'checked';
       rerender();
     });
