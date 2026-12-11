@@ -778,3 +778,8 @@ body.sheet-open { overflow: hidden; }
 .rmixh { margin: 4px 0 0; }
 .rgo { min-height: 52px; }
 .rscore { margin: 4px 0; }
+.rexpw { margin-top: 4px; }
+.rexpb { align-self: flex-start; padding-left: 0; font-weight: 600; }
+.rexp { margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--accent-tint); color: var(--ink); font-size: .9375rem; line-height: 1.5; white-space: pre-wrap; }
+.rexplist { margin-top: 4px; }
+.rmix .rexpw { margin-top: 2px; }

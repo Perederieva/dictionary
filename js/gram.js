@@ -1,6 +1,6 @@
 import { $, el, today, addDays, shuffle, plural } from './util.js';
 import { state, markGram, activeCards, setGramAi } from './store.js';
-import { aiGram, aiMessage, withRetry } from './ai.js';
+import { aiGram, aiMessage, aiExplain, withRetry } from './ai.js';
 import { startReview, renderReview, leaveReview } from './review.js';
 
 let TOPICS = [];
@@ -244,7 +244,13 @@ function startTest(gid) {
   window.scrollTo(0, 0);
 }
 
-const revHelpers = () => ({ el: el, shuffle: shuffle, gramCheck: gramCheck });
+const revHelpers = () => ({
+  el: el,
+  shuffle: shuffle,
+  gramCheck: gramCheck,
+  message: aiMessage,
+  explain: (info) => withRetry((sg) => aiExplain({ en: String(info.shown).slice(0, 200), uk: '', ex: '' }, { expected: info.expected, answer: info.answer, shown: info.shown }, sg), null, null)
+});
 
 function openReview(id) {
   const set = REVIEW.find((x) => x.id === id);

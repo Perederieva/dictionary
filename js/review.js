@@ -25,12 +25,41 @@ export function leaveReview() {
 function prep(p, h) {
   if (p.k === 'match') {
     const order = h.shuffle(p.right.map((x, i) => i));
-    return { order: order, pick: p.left.map(() => ''), res: null };
+    return { order: order, pick: p.left.map(() => ''), res: null, exp: {}, busy: {} };
   }
   if (p.k === 'mix') {
-    return { items: p.items.map((q) => ({ q: q, opts: h.shuffle(q.o.map((t, i) => ({ t: t, ok: i === 0 }))), given: null })) };
+    return { items: p.items.map((q) => ({ q: q, opts: h.shuffle(q.o.map((t, i) => ({ t: t, ok: i === 0 }))), given: null })), exp: {}, busy: {} };
   }
-  return { vals: p.gaps.map(() => ''), res: null };
+  return { vals: p.gaps.map(() => ''), res: null, exp: {}, busy: {} };
+}
+
+function explainBox(h, d, key, info, rerender) {
+  const { el } = h;
+  if (d.exp[key]) return el('p', { class: 'rexp', text: d.exp[key] });
+  const b = el('button', { type: 'button', class: 'act rexpb', text: d.busy[key] ? 'Пояснюю…' : 'Пояснити помилку' });
+  b.disabled = !!d.busy[key];
+  b.addEventListener('click', async () => {
+    d.busy[key] = true;
+    rerender();
+    try {
+      d.exp[key] = await h.explain(info);
+    } catch (e) {
+      d.exp[key] = '';
+      d.err = h.message(e);
+    }
+    d.busy[key] = false;
+    rerender();
+  });
+  const box = el('div', { class: 'rexpw' }, b);
+  if (d.err && !d.busy[key]) box.append(el('p', { class: 'note', text: d.err }));
+  return box;
+}
+
+function gapSentence(p, i) {
+  const t = p.text.replace(/\{(\d+)\}/g, (m, n) => (Number(n) - 1 === i ? '___' : p.gaps[Number(n) - 1].a[0]));
+  const parts = t.split(/(?<=[.!?])\s+/);
+  const at = parts.findIndex((x) => x.indexOf('___') !== -1);
+  return parts.slice(Math.max(0, at - 1), at + 1).join(' ');
 }
 
 function textKids(text, h, gapFn) {
@@ -127,7 +156,11 @@ function mixPart(p, d, h, rerender) {
       return b;
     }));
     card.append(box);
-    if (it.given !== null) card.append(el('p', { class: 'note', text: it.q.w }));
+    if (it.given !== null) {
+      card.append(el('p', { class: 'note', text: it.q.w }));
+      const right = it.opts.find((o) => o.ok).t;
+      if (it.given !== right) card.append(explainBox(h, d, 'x' + n, { shown: it.q.s, expected: it.q.s.replace('___', right), answer: it.q.s.replace('___', it.given) }, rerender));
+    }
     return card;
   });
 }
@@ -181,9 +214,34 @@ export function renderReview(rerender, hooks) {
   if (p.k === 'gap') {
     kids.push(card);
     gapPart(p, d, h).forEach((x) => card.append(x));
+    if (d.res) {
+      const wrong = d.res.map((ok, i) => (ok ? null : i)).filter((i) => i !== null);
+      if (wrong.length) {
+        kids.push(el('ul', { class: 'box gerr gmiss rexplist' }, wrong.map((i) => el('li', null,
+          el('p', { class: 'gq', lang: 'en', text: gapSentence(p, i).replace('___', '(' + (i + 1) + ') ______') }),
+          el('span', { class: 'gmine', lang: 'en' }, 'Ти: ', el('s', { text: d.vals[i] || '—' })),
+          el('span', { class: 'gok', lang: 'en', text: '✓ ' + p.gaps[i].a[0] }),
+          explainBox(h, d, 'g' + i, { shown: gapSentence(p, i), expected: p.gaps[i].a[0], answer: d.vals[i] || '' }, rerender)
+        ))));
+      }
+    }
   } else if (p.k === 'match') {
     kids.push(card);
     matchPart(p, d, h).forEach((x) => card.append(x));
+    if (d.res) {
+      const wrong = d.res.map((ok, i) => (ok ? null : i)).filter((i) => i !== null);
+      if (wrong.length) {
+        kids.push(el('ul', { class: 'box gerr gmiss rexplist' }, wrong.map((i) => {
+          const mine = d.pick[i] !== '' ? p.right[Number(d.pick[i])] : '';
+          return el('li', null,
+            el('p', { class: 'gq', lang: 'en', text: p.left[i] + ' …' }),
+            el('span', { class: 'gmine', lang: 'en' }, 'Ти: ', el('s', { text: mine || '—' })),
+            el('span', { class: 'gok', lang: 'en', text: '✓ ' + p.right[p.ans[i]] }),
+            explainBox(h, d, 'm' + i, { shown: p.left[i] + ' …', expected: p.left[i] + ' ' + p.right[p.ans[i]], answer: mine ? p.left[i] + ' ' + mine : '' }, rerender)
+          );
+        })));
+      }
+    }
   } else {
     kids.push(el('p', { class: 'gkind rmixh', text: p.title || PARTS.mix }));
     mixPart(p, d, h, rerender).forEach((x) => kids.push(x));
