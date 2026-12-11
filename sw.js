@@ -1,4 +1,4 @@
-const CACHE = 'slovnychok-2.9.5';
+const CACHE = 'slovnychok-2.10.0';
 const SHELL = [
   './',
   'index.html',
@@ -20,7 +20,7 @@ const SHELL = [
   'js/starter.js',
   'js/stats.js',
   'js/gram.js',
-  'data/grammar-b1.json', 'data/gerund-infinitive-1.png', 'data/gerund-infinitive-2.png', 'data/gerund-infinitive-3.png',
+  'data/grammar-b1.json', 'data/grammar-review.json', 'data/gerund-infinitive-1.png', 'data/gerund-infinitive-2.png', 'data/gerund-infinitive-3.png',
   'js/store.js',
   'js/teacher.js',
   'js/text.js',

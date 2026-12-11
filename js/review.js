@@ -1,0 +1,235 @@
+const LET = 'ABCDEFGHIJ';
+const PARTS = { gap: 'Встав слова в текст', match: 'Поєднай половинки речень', mix: 'Обери правильний варіант' };
+
+let rv = null;
+
+export function startReview(set, h) {
+  rv = {
+    set: set,
+    h: h,
+    part: 0,
+    stage: 'work',
+    scores: [],
+    data: set.parts.map((p) => prep(p, h))
+  };
+}
+
+export function reviewActive() {
+  return !!rv;
+}
+
+export function leaveReview() {
+  rv = null;
+}
+
+function prep(p, h) {
+  if (p.k === 'match') {
+    const order = h.shuffle(p.right.map((x, i) => i));
+    return { order: order, pick: p.left.map(() => ''), res: null };
+  }
+  if (p.k === 'mix') {
+    return { items: p.items.map((q) => ({ q: q, opts: h.shuffle(q.o.map((t, i) => ({ t: t, ok: i === 0 }))), given: null })) };
+  }
+  return { vals: p.gaps.map(() => ''), res: null };
+}
+
+function textKids(text, h, gapFn) {
+  const kids = [];
+  text.split(/\{(\d+)\}/).forEach((s, i) => {
+    if (i % 2 === 0) kids.push(s);
+    else kids.push(gapFn(Number(s) - 1));
+  });
+  return kids;
+}
+
+function gapPart(p, d, h) {
+  const { el } = h;
+  const inputs = [];
+  const done = !!d.res;
+  const body = el('p', { class: 'gtext rtext', lang: 'en' }, textKids(p.text, h, (i) => {
+    const g = p.gaps[i];
+    const wrap = el('span', { class: 'rgap' });
+    const num = el('sup', { class: 'rnum', text: String(i + 1) });
+    if (done) {
+      const ok = d.res[i];
+      wrap.append(num, el('span', { class: ok ? 'rok' : 'rbad', text: d.vals[i] || '—' }));
+      if (!ok) wrap.append(' ', el('b', { class: 'gfill', text: g.a[0] }));
+    } else {
+      const inp = el('input', { type: 'text', class: 'rin', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Пропуск ' + (i + 1), value: d.vals[i] });
+      inp.style.width = Math.max(5, Math.min(14, (g.w || g.a[0].length) + 2)) + 'ch';
+      inp.addEventListener('input', () => { d.vals[i] = inp.value; });
+      inputs.push(inp);
+      wrap.append(num, inp);
+    }
+    if (g.h) wrap.append(el('span', { class: 'rhint', text: ' (' + g.h + ')' }));
+    return wrap;
+  }));
+  return [body];
+}
+
+function checkGap(p, d, h) {
+  d.res = p.gaps.map((g, i) => h.gramCheck(d.vals[i], g.a) === true);
+  return d.res.filter(Boolean).length;
+}
+
+function matchPart(p, d, h) {
+  const { el } = h;
+  const kids = [];
+  const done = !!d.res;
+  const list = el('ol', { class: 'rmatch' }, p.left.map((s, i) => {
+    const li = el('li', { class: 'rmrow' });
+    li.append(el('span', { class: 'rms', lang: 'en', text: s }));
+    if (done) {
+      const ok = d.res[i];
+      li.append(el('span', { class: ok ? 'rok rmv' : 'rbad rmv', text: d.pick[i] ? LET[d.order.indexOf(Number(d.pick[i]))] : '—' }));
+      if (!ok) li.append(el('b', { class: 'gfill rmv', text: LET[d.order.indexOf(p.ans[i])] }));
+    } else {
+      const sel = el('select', { class: 'rsel', 'aria-label': 'Закінчення для ' + (i + 1) });
+      sel.append(el('option', { value: '', text: '—' }));
+      d.order.forEach((ri, pos) => sel.append(el('option', { value: String(ri), text: LET[pos] })));
+      sel.value = d.pick[i];
+      sel.addEventListener('change', () => { d.pick[i] = sel.value; });
+      li.append(sel);
+    }
+    return li;
+  }));
+  kids.push(list);
+  kids.push(el('ul', { class: 'rends', lang: 'en' }, d.order.map((ri, pos) => el('li', null, el('b', { text: LET[pos] }), ' ' + p.right[ri]))));
+  return kids;
+}
+
+function checkMatch(p, d) {
+  d.res = p.left.map((s, i) => d.pick[i] !== '' && Number(d.pick[i]) === p.ans[i]);
+  return d.res.filter(Boolean).length;
+}
+
+function mixPart(p, d, h, rerender) {
+  const { el } = h;
+  return d.items.map((it, n) => {
+    const card = el('div', { class: 'box gcard rmix' });
+    card.append(el('p', { class: 'gq', lang: 'en' }, it.q.s.split('___').reduce((acc, part, i, arr) => {
+      acc.push(part);
+      if (i < arr.length - 1) acc.push(it.given === null ? el('span', { class: 'ggap', text: '_____' }) : el('b', { class: 'gfill', text: it.opts.find((o) => o.ok).t }));
+      return acc;
+    }, [])));
+    const box = el('div', { class: 'choices gopts' }, it.opts.map((o, i) => {
+      const b = el('button', { type: 'button', class: 'choice', lang: 'en' }, el('span', { class: 'n', text: LET[i] }), el('span', { text: o.t }));
+      if (it.given !== null) {
+        b.setAttribute('aria-disabled', 'true');
+        if (o.ok) b.classList.add('ok');
+        else if (it.given === o.t) b.classList.add('bad');
+      } else {
+        b.addEventListener('click', () => {
+          it.given = o.t;
+          rerender();
+        });
+      }
+      return b;
+    }));
+    card.append(box);
+    if (it.given !== null) card.append(el('p', { class: 'note', text: it.q.w }));
+    return card;
+  });
+}
+
+function partScore(i) {
+  const p = rv.set.parts[i];
+  const d = rv.data[i];
+  if (p.k === 'gap' || p.k === 'match') return { r: d.res ? d.res.filter(Boolean).length : 0, n: d.res ? d.res.length : (p.k === 'gap' ? p.gaps.length : p.left.length) };
+  return { r: d.items.filter((x) => x.given !== null && x.opts.find((o) => o.ok).t === x.given).length, n: d.items.length };
+}
+
+export function renderReview(rerender, hooks) {
+  const h = rv.h;
+  const { el } = h;
+  const kids = [];
+  const set = rv.set;
+  const stop = el('button', { type: 'button', class: 'act gback', text: '← Усі теми' });
+  stop.addEventListener('click', hooks.exit);
+  kids.push(el('div', { class: 'gqhead' }, stop, el('span', { class: 'gcount', text: rv.stage === 'result' ? 'Підсумок' : 'Частина ' + (rv.part + 1) + ' / ' + set.parts.length })));
+  const fill = el('i');
+  fill.style.width = ((rv.stage === 'result' ? set.parts.length : rv.part + (rv.stage === 'checked' ? 1 : 0)) / set.parts.length) * 100 + '%';
+  kids.push(el('div', { class: 'gprog' }, fill));
+
+  if (rv.stage === 'result') {
+    let r = 0;
+    let n = 0;
+    const rows = set.parts.map((p, i) => {
+      const s = partScore(i);
+      r += s.r;
+      n += s.n;
+      return el('li', null, el('span', { text: PARTS[p.k] }), el('span', { class: 'gst', 'data-s': s.r / s.n >= 0.8 ? 'done' : s.r / s.n >= 0.5 ? 'learn' : 'due', text: s.r + ' з ' + s.n }));
+    });
+    const pct = Math.round((r / Math.max(n, 1)) * 100);
+    kids.push(el('div', { class: 'box gres' },
+      el('h2', { text: pct >= 80 ? 'Чудово!' : pct >= 50 ? 'Непогано' : 'Варто повторити' }),
+      el('p', { class: 'gs', text: set.t }),
+      el('p', { class: 'gscore' }, el('b', { text: r + ' з ' + n }), ' правильно · ' + pct + '%'),
+      el('ul', { class: 'gafter' }, rows)
+    ));
+    const again = el('button', { type: 'button', class: 'btn', text: 'Ще раз' });
+    again.addEventListener('click', hooks.again);
+    const back = el('button', { type: 'button', class: 'btn primary', text: 'До тем' });
+    back.addEventListener('click', hooks.exit);
+    kids.push(el('div', { class: 'gacts' }, back, again));
+    return kids;
+  }
+
+  const p = set.parts[rv.part];
+  const d = rv.data[rv.part];
+  const card = el('div', { class: 'box gcard' }, el('p', { class: 'glabel', text: set.t }), el('p', { class: 'gkind', text: p.title || PARTS[p.k] }));
+  if (p.k === 'gap') {
+    kids.push(card);
+    gapPart(p, d, h).forEach((x) => card.append(x));
+  } else if (p.k === 'match') {
+    kids.push(card);
+    matchPart(p, d, h).forEach((x) => card.append(x));
+  } else {
+    kids.push(el('p', { class: 'gkind rmixh', text: p.title || PARTS.mix }));
+    mixPart(p, d, h, rerender).forEach((x) => kids.push(x));
+  }
+
+  const go = el('button', { type: 'button', class: 'btn primary rgo' });
+  if (p.k === 'mix') {
+    const left = d.items.filter((x) => x.given === null).length;
+    go.textContent = rv.part === set.parts.length - 1 ? 'Результат' : 'Далі';
+    go.disabled = left > 0;
+    if (left) kids.push(el('p', { class: 'note', text: 'Залишилось відповісти: ' + left }));
+    go.addEventListener('click', () => advance(hooks, rerender));
+  } else if (rv.stage === 'work') {
+    go.textContent = 'Перевірити';
+    go.addEventListener('click', () => {
+      if (p.k === 'gap') checkGap(p, d, h);
+      else checkMatch(p, d);
+      rv.stage = 'checked';
+      rerender();
+    });
+  } else {
+    const s = partScore(rv.part);
+    kids.push(el('p', { class: 'gscore rscore' }, el('b', { text: s.r + ' з ' + s.n }), ' правильно'));
+    if (p.w) kids.push(el('p', { class: 'note', text: p.w }));
+    go.textContent = rv.part === set.parts.length - 1 ? 'Результат' : 'Далі';
+    go.addEventListener('click', () => advance(hooks, rerender));
+  }
+  kids.push(go);
+  return kids;
+}
+
+function advance(hooks, rerender) {
+  if (rv.part >= rv.set.parts.length - 1) {
+    rv.stage = 'result';
+    let r = 0;
+    let n = 0;
+    rv.set.parts.forEach((p, i) => {
+      const s = partScore(i);
+      r += s.r;
+      n += s.n;
+    });
+    hooks.done(Math.round((r / Math.max(n, 1)) * 100));
+  } else {
+    rv.part++;
+    rv.stage = 'work';
+  }
+  rerender();
+  window.scrollTo(0, 0);
+}

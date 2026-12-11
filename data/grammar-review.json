@@ -1,0 +1,1570 @@
+{
+ "sets": [
+  {
+   "id": "r-now",
+   "g": "now",
+   "t": "Підсумок: теперішні часи",
+   "parts": [
+    {
+     "k": "gap",
+     "title": "Встав слова в текст. Де є слово в дужках, постав його у потрібну форму",
+     "text": "My cousin Olena {1} in Kyiv now, but she {2} born in Lviv. She {3} as a designer for six years, and at the moment she {4} a big project. She {5} on it since Monday, so she {6} any free time this week. Last year she {7} us twice. Usually she {8} every Sunday, but she {9} yet this week. I {10} for her message for an hour already.",
+     "gaps": [
+      {
+       "a": [
+        "lives"
+       ],
+       "h": "live"
+      },
+      {
+       "a": [
+        "was"
+       ],
+       "h": "be"
+      },
+      {
+       "a": [
+        "has worked",
+        "has been working"
+       ],
+       "h": "work"
+      },
+      {
+       "a": [
+        "is preparing"
+       ],
+       "h": "prepare"
+      },
+      {
+       "a": [
+        "has been working",
+        "has worked"
+       ],
+       "h": "work"
+      },
+      {
+       "a": [
+        "hasn't had",
+        "has not had",
+        "doesn't have",
+        "does not have"
+       ],
+       "h": "not / have"
+      },
+      {
+       "a": [
+        "visited"
+       ],
+       "h": "visit"
+      },
+      {
+       "a": [
+        "calls"
+       ],
+       "h": "call"
+      },
+      {
+       "a": [
+        "hasn't called",
+        "has not called"
+       ],
+       "h": "not / call"
+      },
+      {
+       "a": [
+        "have been waiting"
+       ],
+       "h": "wait"
+      }
+     ]
+    },
+    {
+     "k": "match",
+     "title": "Поєднай початок речення із закінченням",
+     "left": [
+      "Look! The baby",
+      "She has lived in Rivne",
+      "They moved to Poland",
+      "I'm tired because I've been",
+      "He always",
+      "We haven't seen each other",
+      "How long have you"
+     ],
+     "right": [
+      "is smiling at you.",
+      "since she was a child.",
+      "in 2019.",
+      "running in the park.",
+      "drinks tea before bed.",
+      "for ages.",
+      "been learning English?",
+      "when I was a child."
+     ],
+     "ans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "k": "mix",
+     "title": "Обери правильний варіант",
+     "items": [
+      {
+       "s": "Sorry, I can't talk now. I ___ dinner.",
+       "o": [
+        "am cooking",
+        "cook",
+        "have cooked",
+        "cooked"
+       ],
+       "w": "now — дія зараз, Present Continuous."
+      },
+      {
+       "s": "We ___ in this flat since 2020.",
+       "o": [
+        "have lived",
+        "lived",
+        "are living",
+        "live"
+       ],
+       "w": "since 2020 — дія почалась у минулому і триває досі, Present Perfect."
+      },
+      {
+       "s": "She ___ her keys yesterday, so she called a locksmith.",
+       "o": [
+        "lost",
+        "has lost",
+        "was losing",
+        "has been losing"
+       ],
+       "w": "yesterday — закінчений момент у минулому, Past Simple."
+      },
+      {
+       "s": "Why are your hands so dirty? — I ___ in the garden.",
+       "o": [
+        "have been working",
+        "work",
+        "worked",
+        "am working"
+       ],
+       "w": "Є результат зараз (брудні руки) і дія тривала недавно — Present Perfect Continuous."
+      },
+      {
+       "s": "Water ___ at 100 degrees.",
+       "o": [
+        "boils",
+        "is boiling",
+        "has boiled",
+        "boiled"
+       ],
+       "w": "Загальний факт — Present Simple."
+      },
+      {
+       "s": "I ___ him since last Monday.",
+       "o": [
+        "haven't seen",
+        "didn't see",
+        "don't see",
+        "am not seeing"
+       ],
+       "w": "since + момент у минулому — Present Perfect."
+      },
+      {
+       "s": "Did you see Maria? — Yes, I ___ her an hour ago.",
+       "o": [
+        "saw",
+        "have seen",
+        "was seeing",
+        "have been seeing"
+       ],
+       "w": "ago — закінчений момент, Past Simple."
+      },
+      {
+       "s": "Our team ___ five matches so far this season.",
+       "o": [
+        "has won",
+        "won",
+        "is winning",
+        "has been winning"
+       ],
+       "w": "so far — результат до цього моменту, Present Perfect."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-past",
+   "g": "past",
+   "t": "Підсумок: минулі часи",
+   "parts": [
+    {
+     "k": "gap",
+     "title": "Встав слова в текст. Де є слово в дужках, постав його у потрібну форму",
+     "text": "When I {1} to Lviv, I {2} anybody there. I {3} in a tiny flat near the tram stop, and at first I couldn't sleep because the trams {4} all night. Soon I {5} used to the noise, though. Before I came to Lviv, I {6} away from my family, so every evening I {7} my mum. One day, while I {8} along the river, I met a man who {9} with me at school. We {10} each other for ten years! After that we {11} to meet every Friday.",
+     "gaps": [
+      {
+       "a": [
+        "moved"
+       ],
+       "h": "move"
+      },
+      {
+       "a": [
+        "didn't know",
+        "did not know"
+       ],
+       "h": "not / know"
+      },
+      {
+       "a": [
+        "lived",
+        "was living"
+       ],
+       "h": "live"
+      },
+      {
+       "a": [
+        "were running",
+        "ran",
+        "used to run"
+       ],
+       "h": "run"
+      },
+      {
+       "a": [
+        "got",
+        "became"
+       ]
+      },
+      {
+       "a": [
+        "had never been"
+       ],
+       "h": "never / be"
+      },
+      {
+       "a": [
+        "called",
+        "would call",
+        "used to call"
+       ],
+       "h": "call"
+      },
+      {
+       "a": [
+        "was walking"
+       ],
+       "h": "walk"
+      },
+      {
+       "a": [
+        "studied",
+        "had studied",
+        "used to study"
+       ],
+       "h": "study"
+      },
+      {
+       "a": [
+        "hadn't seen",
+        "had not seen"
+       ],
+       "h": "not / see"
+      },
+      {
+       "a": [
+        "used"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "match",
+     "title": "Поєднай початок речення із закінченням",
+     "left": [
+      "I was having a shower",
+      "When we arrived at the cinema,",
+      "As a child, I would",
+      "She was exhausted because she",
+      "I'm not used to",
+      "He didn't use to",
+      "They were still talking"
+     ],
+     "right": [
+      "when the phone rang.",
+      "the film had already started.",
+      "spend every summer at my grandparents'.",
+      "had been working all night.",
+      "getting up so early.",
+      "like vegetables.",
+      "when I left.",
+      "after he had finished his homework."
+     ],
+     "ans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "k": "mix",
+     "title": "Обери правильний варіант",
+     "items": [
+      {
+       "s": "While Tom ___ TV, someone knocked at the door.",
+       "o": [
+        "was watching",
+        "watched",
+        "had watched",
+        "used to watch"
+       ],
+       "w": "while + дія в процесі, коли її перервали — Past Continuous."
+      },
+      {
+       "s": "By the time we got to the station, the train ___.",
+       "o": [
+        "had left",
+        "left",
+        "was leaving",
+        "used to leave"
+       ],
+       "w": "Поїзд поїхав раніше, ніж ми прийшли — Past Perfect."
+      },
+      {
+       "s": "I ___ in a village when I was little.",
+       "o": [
+        "used to live",
+        "would live",
+        "am used to live",
+        "got used to live"
+       ],
+       "w": "Стан у минулому — used to (would для станів не підходить)."
+      },
+      {
+       "s": "My grandfather ___ the same cake every Sunday.",
+       "o": [
+        "would bake",
+        "was baking",
+        "had baked",
+        "got used to bake"
+       ],
+       "w": "Повторювана дія в минулому — would або used to."
+      },
+      {
+       "s": "After she ___ the exam, she felt relieved.",
+       "o": [
+        "had passed",
+        "was passing",
+        "has passed",
+        "used to pass"
+       ],
+       "w": "Раніша дія в минулому — Past Perfect."
+      },
+      {
+       "s": "I'm still not ___ to the cold weather here.",
+       "o": [
+        "used",
+        "use",
+        "using",
+        "used to"
+       ],
+       "w": "be used to + іменник/дієслово з -ing; тут вистачає used."
+      },
+      {
+       "s": "He was tired because he ___ since six a.m.",
+       "o": [
+        "had been working",
+        "was working",
+        "has worked",
+        "worked"
+       ],
+       "w": "Дія тривала до моменту в минулому — Past Perfect Continuous."
+      },
+      {
+       "s": "I called you at eight, but you didn't answer. — Sorry, we ___ dinner.",
+       "o": [
+        "were having",
+        "had had",
+        "have had",
+        "used to have"
+       ],
+       "w": "Дія тривала саме в той момент — Past Continuous."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-fut",
+   "g": "fut",
+   "t": "Підсумок: майбутнє",
+   "parts": [
+    {
+     "k": "gap",
+     "title": "Встав слова в текст. Де є слово в дужках, постав його у потрібну форму",
+     "text": "Next Saturday {1} a busy day. At 9 a.m. I {2} my friends, we've already arranged it. We {3} a picnic if the weather is good. Look at those black clouds! It {4} soon. I think I {5} an umbrella. At 3 p.m. we {6} in the park and talk. By the evening I {7} reading my book, and I probably {8} you.",
+     "gaps": [
+      {
+       "a": [
+        "will be",
+        "is going to be"
+       ],
+       "h": "be"
+      },
+      {
+       "a": [
+        "am meeting",
+        "am going to meet"
+       ],
+       "h": "meet"
+      },
+      {
+       "a": [
+        "will have",
+        "are going to have"
+       ],
+       "h": "have"
+      },
+      {
+       "a": [
+        "is going to rain"
+       ],
+       "h": "rain"
+      },
+      {
+       "a": [
+        "will take"
+       ],
+       "h": "take"
+      },
+      {
+       "a": [
+        "will be sitting",
+        "are going to be sitting"
+       ],
+       "h": "sit"
+      },
+      {
+       "a": [
+        "will have finished"
+       ],
+       "h": "finish"
+      },
+      {
+       "a": [
+        "will call",
+        "am going to call"
+       ],
+       "h": "call"
+      }
+     ]
+    },
+    {
+     "k": "match",
+     "title": "Поєднай початок речення із закінченням",
+     "left": [
+      "I'll have finished",
+      "This time tomorrow",
+      "Look at the sky! It",
+      "I can't come on Friday. I",
+      "Don't worry, I",
+      "By 2030 scientists",
+      "When you call at six, we"
+     ],
+     "right": [
+      "by the time you arrive.",
+      "I'll be lying on a beach.",
+      "is going to snow.",
+      "am meeting my dentist.",
+      "will help you with the bags.",
+      "will have found a cure.",
+      "will be having dinner.",
+      "if it rains tomorrow."
+     ],
+     "ans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "k": "mix",
+     "title": "Обери правильний варіант",
+     "items": [
+      {
+       "s": "A: There's no milk. B: Oh, I ___ some from the shop.",
+       "o": [
+        "will get",
+        "am getting",
+        "am going to get",
+        "get"
+       ],
+       "w": "Рішення прийняте щойно, у момент розмови — will."
+      },
+      {
+       "s": "I've bought tickets. We ___ to Rome on Friday.",
+       "o": [
+        "are flying",
+        "will fly",
+        "fly",
+        "will be flying"
+       ],
+       "w": "Домовленість, квитки вже куплені — Present Continuous."
+      },
+      {
+       "s": "This time next week, I ___ on the beach.",
+       "o": [
+        "will be lying",
+        "will lie",
+        "am lying",
+        "will have lain"
+       ],
+       "w": "Дія буде в процесі в певний момент у майбутньому — Future Continuous."
+      },
+      {
+       "s": "By next June, she ___ here for ten years.",
+       "o": [
+        "will have worked",
+        "will be working",
+        "is going to work",
+        "works"
+       ],
+       "w": "By + момент у майбутньому — Future Perfect."
+      },
+      {
+       "s": "Watch out! You ___ that glass!",
+       "o": [
+        "are going to drop",
+        "will drop",
+        "are dropping",
+        "will have dropped"
+       ],
+       "w": "Є очевидні ознаки, що це станеться — going to."
+      },
+      {
+       "s": "I think it ___ tomorrow.",
+       "o": [
+        "will rain",
+        "is raining",
+        "rains",
+        "has rained"
+       ],
+       "w": "I think + прогноз — will."
+      },
+      {
+       "s": "Don't call me between six and seven. I ___ yoga.",
+       "o": [
+        "will be doing",
+        "will do",
+        "will have done",
+        "do"
+       ],
+       "w": "Дія буде в процесі в цей проміжок — Future Continuous."
+      },
+      {
+       "s": "If you ___ me tomorrow, I'll tell you the news.",
+       "o": [
+        "call",
+        "will call",
+        "are calling",
+        "will be calling"
+       ],
+       "w": "Після if про майбутнє — Present Simple."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-modal",
+   "g": "modal",
+   "t": "Підсумок: модальні дієслова",
+   "parts": [
+    {
+     "k": "gap",
+     "title": "Встав слова в текст. Де є слово в дужках, постав його у потрібну форму",
+     "text": "Last year I {1} speak French at all, but now I {2} order food in a café. Tomorrow we {3} get up early because the train leaves at six. You {4} wear a uniform at my school, so I wear what I like. Look, the lights are on. Somebody {5} be at home. Or they {6} be on holiday and just forgot to turn them off. It {7} be Peter, he's in Madrid this week! You {8} smoke here, it's against the rules. {9} I borrow your pen, please? You {10} see a doctor if the cough doesn't stop.",
+     "gaps": [
+      {
+       "a": [
+        "couldn't",
+        "could not",
+        "wasn't able to",
+        "was not able to"
+       ]
+      },
+      {
+       "a": [
+        "can",
+        "am able to"
+       ]
+      },
+      {
+       "a": [
+        "have to",
+        "will have to",
+        "must"
+       ]
+      },
+      {
+       "a": [
+        "don't have to",
+        "do not have to"
+       ]
+      },
+      {
+       "a": [
+        "must"
+       ]
+      },
+      {
+       "a": [
+        "might",
+        "may",
+        "could"
+       ]
+      },
+      {
+       "a": [
+        "can't",
+        "cannot"
+       ]
+      },
+      {
+       "a": [
+        "mustn't",
+        "must not",
+        "can't",
+        "cannot"
+       ]
+      },
+      {
+       "a": [
+        "can",
+        "could",
+        "may"
+       ]
+      },
+      {
+       "a": [
+        "should",
+        "ought to",
+        "had better"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "match",
+     "title": "Поєднай початок речення із закінченням",
+     "left": [
+      "You mustn't",
+      "You don't have to",
+      "He might",
+      "That can't be Anna's",
+      "I could",
+      "You should",
+      "I'll have to"
+     ],
+     "right": [
+      "touch that wire, it's dangerous.",
+      "come if you're tired.",
+      "be late because of the traffic.",
+      "bag, hers is red.",
+      "swim when I was four.",
+      "see a doctor about that cough.",
+      "work this weekend to finish the project.",
+      "be tired after such a long flight."
+     ],
+     "ans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "k": "mix",
+     "title": "Обери правильний варіант",
+     "items": [
+      {
+       "s": "He's been running for two hours. He ___ be exhausted.",
+       "o": [
+        "must",
+        "can't",
+        "should",
+        "might not"
+       ],
+       "w": "Майже певна впевненість із доказом — must."
+      },
+      {
+       "s": "She ___ be 70! She looks so young.",
+       "o": [
+        "can't",
+        "must",
+        "has to",
+        "might"
+       ],
+       "w": "Впевненість, що це неможливо — can't."
+      },
+      {
+       "s": "Passengers ___ use phones during take-off.",
+       "o": [
+        "mustn't",
+        "don't have to",
+        "needn't",
+        "might not"
+       ],
+       "w": "Заборона — mustn't."
+      },
+      {
+       "s": "You ___ come with me if you don't want to.",
+       "o": [
+        "don't have to",
+        "mustn't",
+        "can't",
+        "couldn't"
+       ],
+       "w": "Немає обов'язку — don't have to."
+      },
+      {
+       "s": "When I was a child, I ___ climb any tree.",
+       "o": [
+        "could",
+        "can",
+        "must",
+        "may"
+       ],
+       "w": "Загальна здатність у минулому — could."
+      },
+      {
+       "s": "I think you ___ talk to your boss about it.",
+       "o": [
+        "should",
+        "mustn't",
+        "can't",
+        "don't have to"
+       ],
+       "w": "Порада — should."
+      },
+      {
+       "s": "I don't know where Ben is. He ___ be in the library.",
+       "o": [
+        "might",
+        "mustn't",
+        "has to",
+        "should"
+       ],
+       "w": "Можливість, не певність — might."
+      },
+      {
+       "s": "___ I open the window? It's hot.",
+       "o": [
+        "May",
+        "Should",
+        "Must",
+        "Ought"
+       ],
+       "w": "Ввічливе прохання про дозвіл — May I…?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-cond",
+   "g": "cond",
+   "t": "Підсумок: умовні речення та wish",
+   "parts": [
+    {
+     "k": "gap",
+     "title": "Встав слова в текст. Де є слово в дужках, постав його у потрібну форму",
+     "text": "Anna: If it {1} on Saturday, we {2} at home. Ben: If I {3} a car, we {4} to the mountains anyway. I wish I {5} it last year! Anna: If you {6} it, you {7} no money for your trip! Ben: True. If I {8} the trip would cost so much, I {9} it. Anna: Never mind. If you {10} ice, it {11}, so let's hope for a sunny day!",
+     "gaps": [
+      {
+       "a": [
+        "rains"
+       ],
+       "h": "rain"
+      },
+      {
+       "a": [
+        "will stay"
+       ],
+       "h": "stay"
+      },
+      {
+       "a": [
+        "had"
+       ],
+       "h": "have"
+      },
+      {
+       "a": [
+        "would drive"
+       ],
+       "h": "drive"
+      },
+      {
+       "a": [
+        "hadn't sold",
+        "had not sold"
+       ],
+       "h": "not / sell"
+      },
+      {
+       "a": [
+        "hadn't sold",
+        "had not sold"
+       ],
+       "h": "not / sell"
+      },
+      {
+       "a": [
+        "would have had"
+       ],
+       "h": "have"
+      },
+      {
+       "a": [
+        "had known"
+       ],
+       "h": "know"
+      },
+      {
+       "a": [
+        "wouldn't have booked",
+        "would not have booked"
+       ],
+       "h": "not / book"
+      },
+      {
+       "a": [
+        "heat"
+       ],
+       "h": "heat"
+      },
+      {
+       "a": [
+        "melts"
+       ],
+       "h": "melt"
+      }
+     ]
+    },
+    {
+     "k": "match",
+     "title": "Поєднай початок речення із закінченням",
+     "left": [
+      "If it rains,",
+      "If I won the lottery,",
+      "If I had studied harder,",
+      "I wish I",
+      "If you mix red and blue,",
+      "I wish I hadn't",
+      "She would be happier"
+     ],
+     "right": [
+      "I'll take an umbrella.",
+      "I would buy a house.",
+      "I would have passed the exam.",
+      "had more free time.",
+      "you get purple.",
+      "eaten so much cake.",
+      "if she lived closer to us.",
+      "she will be angry."
+     ],
+     "ans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "k": "mix",
+     "title": "Обери правильний варіант",
+     "items": [
+      {
+       "s": "If it ___ tomorrow, we'll cancel the picnic.",
+       "o": [
+        "rains",
+        "will rain",
+        "rained",
+        "would rain"
+       ],
+       "w": "First Conditional: після if — Present Simple."
+      },
+      {
+       "s": "If I ___ you, I'd apologise.",
+       "o": [
+        "were",
+        "am",
+        "would be",
+        "had been"
+       ],
+       "w": "Second Conditional: нереальна ситуація — were."
+      },
+      {
+       "s": "If they hadn't missed the bus, they ___ on time.",
+       "o": [
+        "would have arrived",
+        "would arrive",
+        "will arrive",
+        "had arrived"
+       ],
+       "w": "Third Conditional: would have + V3."
+      },
+      {
+       "s": "I wish I ___ speak Italian.",
+       "o": [
+        "could",
+        "can",
+        "would",
+        "had been able"
+       ],
+       "w": "wish про теперішнє — could."
+      },
+      {
+       "s": "If you ___ water to 100°C, it boils.",
+       "o": [
+        "heat",
+        "will heat",
+        "heated",
+        "would heat"
+       ],
+       "w": "Zero Conditional: закон природи — Present Simple в обох частинах."
+      },
+      {
+       "s": "I wish I ___ so rude to him yesterday.",
+       "o": [
+        "hadn't been",
+        "wasn't",
+        "wouldn't be",
+        "weren't"
+       ],
+       "w": "wish про минуле — Past Perfect."
+      },
+      {
+       "s": "What ___ you do if you lost your passport?",
+       "o": [
+        "would",
+        "will",
+        "did",
+        "have"
+       ],
+       "w": "Second Conditional: would + дієслово."
+      },
+      {
+       "s": "If she ___ the job, she would have moved to Berlin.",
+       "o": [
+        "had got",
+        "got",
+        "gets",
+        "would get"
+       ],
+       "w": "Third Conditional: if + Past Perfect."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-voice",
+   "g": "voice",
+   "t": "Підсумок: пасив і непряма мова",
+   "parts": [
+    {
+     "k": "gap",
+     "title": "Встав слова в текст. Де є слово в дужках, постав його у потрібну форму",
+     "text": "The old bridge {1} in 1890 and {2} every ten years. Right now it {3} again, so cars can't cross. My neighbour told me that the work {4} by June. I asked him {5} the bridge would reopen soon, and he said he {6}. Then he asked me {7} I lived, and I told him I {8} nearby. He advised me {9} the other road. Later I heard that the mayor {10} the money for the project.",
+     "gaps": [
+      {
+       "a": [
+        "was built"
+       ],
+       "h": "build"
+      },
+      {
+       "a": [
+        "is repaired"
+       ],
+       "h": "repair"
+      },
+      {
+       "a": [
+        "is being repaired"
+       ],
+       "h": "repair"
+      },
+      {
+       "a": [
+        "would be finished",
+        "was going to be finished"
+       ],
+       "h": "finish"
+      },
+      {
+       "a": [
+        "if",
+        "whether"
+       ]
+      },
+      {
+       "a": [
+        "didn't know",
+        "did not know"
+       ],
+       "h": "not / know"
+      },
+      {
+       "a": [
+        "where"
+       ]
+      },
+      {
+       "a": [
+        "lived",
+        "was living"
+       ],
+       "h": "live"
+      },
+      {
+       "a": [
+        "to take"
+       ]
+      },
+      {
+       "a": [
+        "had already given",
+        "has already given"
+       ],
+       "h": "already / give"
+      }
+     ]
+    },
+    {
+     "k": "match",
+     "title": "Поєднай початок речення із закінченням",
+     "left": [
+      "The letter was",
+      "She said that she",
+      "He asked me",
+      "The new library",
+      "They told us",
+      "The thieves",
+      "She asked if"
+     ],
+     "right": [
+      "written by my grandfather.",
+      "had lost her phone.",
+      "where I had been.",
+      "is being built.",
+      "not to touch anything.",
+      "have been arrested.",
+      "I could help her.",
+      "will be sent tomorrow."
+     ],
+     "ans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "k": "mix",
+     "title": "Обери правильний варіант",
+     "items": [
+      {
+       "s": "English ___ all over the world.",
+       "o": [
+        "is spoken",
+        "speaks",
+        "is speaking",
+        "has spoken"
+       ],
+       "w": "Пасив: is + V3."
+      },
+      {
+       "s": "This house ___ in 1950.",
+       "o": [
+        "was built",
+        "built",
+        "has built",
+        "is built"
+       ],
+       "w": "Пасив у минулому: was + V3."
+      },
+      {
+       "s": "She asked me where I ___.",
+       "o": [
+        "lived",
+        "do I live",
+        "did I live",
+        "was I living"
+       ],
+       "w": "У непрямому питанні прямий порядок слів, без do/did."
+      },
+      {
+       "s": "The report ___ by the time you arrive.",
+       "o": [
+        "will have been finished",
+        "will finish",
+        "is finished",
+        "has finished"
+       ],
+       "w": "Future Perfect Passive."
+      },
+      {
+       "s": "He asked me ___ the film.",
+       "o": [
+        "if I had seen",
+        "had I seen",
+        "did I see",
+        "whether had I seen"
+       ],
+       "w": "Питання без питального слова — if/whether і прямий порядок."
+      },
+      {
+       "s": "The windows ___ at the moment.",
+       "o": [
+        "are being cleaned",
+        "are cleaned",
+        "are cleaning",
+        "have cleaned"
+       ],
+       "w": "at the moment + пасив — Present Continuous Passive."
+      },
+      {
+       "s": "The teacher told us ___ noise.",
+       "o": [
+        "not to make",
+        "don't make",
+        "not make",
+        "that we not make"
+       ],
+       "w": "Наказ у непрямій мові — not to + V."
+      },
+      {
+       "s": "I wonder if the parcel ___ yet.",
+       "o": [
+        "has been delivered",
+        "delivered",
+        "is delivered",
+        "has delivered"
+       ],
+       "w": "yet — Present Perfect, пасив."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-build",
+   "g": "build",
+   "t": "Підсумок: будова речення",
+   "parts": [
+    {
+     "k": "gap",
+     "title": "Встав слова в текст. Де є слово в дужках, постав його у потрібну форму",
+     "text": "This is the café {1} I met my husband. The man {2} owns it comes from Italy, and his daughter, {3} name is Sofia, wants {4} her own restaurant. She enjoys {5}, and she is {6} a good chef that everybody loves her pizza. We arrived early {7} get a table. It's cold today, {8} it? I'm thinking of {9} there tonight. Do you know what time {10} opens?",
+     "gaps": [
+      {
+       "a": [
+        "where"
+       ]
+      },
+      {
+       "a": [
+        "who",
+        "that"
+       ]
+      },
+      {
+       "a": [
+        "whose"
+       ]
+      },
+      {
+       "a": [
+        "to open"
+       ],
+       "h": "open"
+      },
+      {
+       "a": [
+        "cooking"
+       ],
+       "h": "cook"
+      },
+      {
+       "a": [
+        "such"
+       ]
+      },
+      {
+       "a": [
+        "to",
+        "in order to",
+        "so as to"
+       ]
+      },
+      {
+       "a": [
+        "isn't it",
+        "is not it"
+       ]
+      },
+      {
+       "a": [
+        "going"
+       ],
+       "h": "go"
+      },
+      {
+       "a": [
+        "it"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "match",
+     "title": "Поєднай початок речення із закінченням",
+     "left": [
+      "The woman who",
+      "It was so cold that",
+      "He stopped",
+      "You haven't paid yet,",
+      "She decided",
+      "I'm looking forward to",
+      "Could you tell me"
+     ],
+     "right": [
+      "lives next door is a doctor.",
+      "we stayed at home.",
+      "smoking last year.",
+      "have you?",
+      "to learn Spanish.",
+      "seeing you.",
+      "where the station is?",
+      "which I bought it yesterday."
+     ],
+     "ans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "k": "mix",
+     "title": "Обери правильний варіант",
+     "items": [
+      {
+       "s": "The book ___ I borrowed was boring.",
+       "o": [
+        "that",
+        "who",
+        "whose",
+        "where"
+       ],
+       "w": "Про річ — that або which."
+      },
+      {
+       "s": "She suggested ___ to the cinema.",
+       "o": [
+        "going",
+        "to go",
+        "go",
+        "that go"
+       ],
+       "w": "suggest + V-ing."
+      },
+      {
+       "s": "It was ___ a long film that I fell asleep.",
+       "o": [
+        "such",
+        "so",
+        "very",
+        "too"
+       ],
+       "w": "such + a + прикметник + іменник."
+      },
+      {
+       "s": "He doesn't speak French, ___?",
+       "o": [
+        "does he",
+        "doesn't he",
+        "is he",
+        "do he"
+       ],
+       "w": "Після заперечення — позитивний question tag."
+      },
+      {
+       "s": "I called ___ book a table.",
+       "o": [
+        "to",
+        "for",
+        "in order",
+        "so"
+       ],
+       "w": "Мета: to + V."
+      },
+      {
+       "s": "Do you know ___?",
+       "o": [
+        "where she lives",
+        "where does she live",
+        "where she does live",
+        "where lives she"
+       ],
+       "w": "Непряме питання — прямий порядок слів."
+      },
+      {
+       "s": "She's the girl ___ brother plays for Barcelona.",
+       "o": [
+        "whose",
+        "who",
+        "which",
+        "that"
+       ],
+       "w": "Належність — whose."
+      },
+      {
+       "s": "I'm not used to ___ so early.",
+       "o": [
+        "getting up",
+        "get up",
+        "to get up",
+        "got up"
+       ],
+       "w": "be used to + V-ing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r-words",
+   "g": "words",
+   "t": "Підсумок: порівняння, артиклі, кількість",
+   "parts": [
+    {
+     "k": "gap",
+     "title": "Встав слова в текст. Де є слово в дужках, постав його у потрібну форму",
+     "text": "Kyiv is {1} than Lviv, but Lviv is {2} than people think. My brother is not as tall {3} me. I live in {4} small flat on the third floor, and {5} flat is quite old. There isn't {6} space, and we have too {7} furniture. {8} Dnipro is {9} longest river in Ukraine. I'd like {10} bread, please. There are {11} shops open on Sunday, so we haven't got {12} choice.",
+     "gaps": [
+      {
+       "a": [
+        "bigger"
+       ],
+       "h": "big"
+      },
+      {
+       "a": [
+        "older"
+       ],
+       "h": "old"
+      },
+      {
+       "a": [
+        "as"
+       ]
+      },
+      {
+       "a": [
+        "a"
+       ]
+      },
+      {
+       "a": [
+        "the"
+       ]
+      },
+      {
+       "a": [
+        "much"
+       ]
+      },
+      {
+       "a": [
+        "much"
+       ]
+      },
+      {
+       "a": [
+        "the"
+       ]
+      },
+      {
+       "a": [
+        "the"
+       ]
+      },
+      {
+       "a": [
+        "some"
+       ]
+      },
+      {
+       "a": [
+        "few"
+       ]
+      },
+      {
+       "a": [
+        "much"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "match",
+     "title": "Поєднай початок речення із закінченням",
+     "left": [
+      "She is much",
+      "This exam is",
+      "I need",
+      "There aren't",
+      "He has lived in",
+      "It's too",
+      "She's not old"
+     ],
+     "right": [
+      "taller than her sister.",
+      "the most difficult I've ever taken.",
+      "a little more time.",
+      "many people here today.",
+      "the UK for ten years.",
+      "hot to go outside.",
+      "enough to drive.",
+      "less much sugar."
+     ],
+     "ans": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "k": "mix",
+     "title": "Обери правильний варіант",
+     "items": [
+      {
+       "s": "This is ___ interesting book I've ever read.",
+       "o": [
+        "the most",
+        "more",
+        "most",
+        "the more"
+       ],
+       "w": "Найвищий ступінь для довгих прикметників — the most."
+      },
+      {
+       "s": "Could I have ___ water, please?",
+       "o": [
+        "some",
+        "a few",
+        "many",
+        "few"
+       ],
+       "w": "Незлічуване в проханні — some."
+      },
+      {
+       "s": "There are ___ people on the beach. It's empty.",
+       "o": [
+        "few",
+        "a few",
+        "little",
+        "a little"
+       ],
+       "w": "Злічуване, майже немає — few."
+      },
+      {
+       "s": "She plays ___ piano beautifully.",
+       "o": [
+        "the",
+        "a",
+        "an",
+        "no article"
+       ],
+       "w": "Із музичними інструментами — the."
+      },
+      {
+       "s": "My laptop is ___ than yours.",
+       "o": [
+        "faster",
+        "more fast",
+        "fastest",
+        "the faster"
+       ],
+       "w": "Короткий прикметник: -er."
+      },
+      {
+       "s": "I haven't got ___ money left.",
+       "o": [
+        "much",
+        "many",
+        "a few",
+        "few"
+       ],
+       "w": "Незлічуване в запереченні — much."
+      },
+      {
+       "s": "He's ___ honest man.",
+       "o": [
+        "an",
+        "a",
+        "the",
+        "no article"
+       ],
+       "w": "honest починається з голосного звуку — an."
+      },
+      {
+       "s": "The soup isn't hot ___ to eat.",
+       "o": [
+        "enough",
+        "too",
+        "very",
+        "so"
+       ],
+       "w": "adjective + enough."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

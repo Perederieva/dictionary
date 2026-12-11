@@ -1,6 +1,7 @@
 import { $, el, today, addDays, shuffle, plural } from './util.js';
 import { state, markGram, activeCards, setGramAi } from './store.js';
 import { aiGram, aiMessage, withRetry } from './ai.js';
+import { startReview, renderReview, leaveReview } from './review.js';
 
 let TOPICS = [];
 let GROUPS = [];
@@ -10,6 +11,7 @@ let VIS = {};
 let RULES = [];
 let RULE_GROUPS = [];
 let DRILL = {};
+let REVIEW = [];
 let loading = null;
 
 export function loadGram() {
@@ -26,6 +28,9 @@ export function loadGram() {
       DRILL = d.drill || {};
       RULES = (d.cheat && d.cheat.rules) || [];
       RULE_GROUPS = (d.cheat && d.cheat.groups) || [];
+      return fetch('data/grammar-review.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { sets: [] })).catch(() => ({ sets: [] })).then((rv) => {
+        REVIEW = Array.isArray(rv.sets) ? rv.sets : [];
+      });
     }).catch((e) => {
       loading = null;
       throw e;
@@ -46,6 +51,7 @@ const FINAL = 30;
 let view = 'list';
 let topicId = '';
 let quiz = null;
+let reviewSet = '';
 let aiBusy = null;
 let aiNote = '';
 
@@ -238,6 +244,32 @@ function startTest(gid) {
   window.scrollTo(0, 0);
 }
 
+const revHelpers = () => ({ el: el, shuffle: shuffle, gramCheck: gramCheck });
+
+function openReview(id) {
+  const set = REVIEW.find((x) => x.id === id);
+  if (!set) return;
+  startReview(set, revHelpers());
+  reviewSet = id;
+  view = 'review';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function reviewHooks(id) {
+  return {
+    exit: () => { leaveReview(); view = 'list'; render(); window.scrollTo(0, 0); },
+    again: () => openReview(id),
+    done: (pct) => {
+      const all = Object.assign({}, tests());
+      const prev = all['r:' + id] || {};
+      all['r:' + id] = { best: Math.max(prev.best || 0, pct), last: pct, at: today(), n: (prev.n || 0) + 1 };
+      state.gram._t = all;
+      markGram();
+    }
+  };
+}
+
 function finish() {
   if (quiz.test) {
     const ok = quiz.res.filter((x) => x && x.ok).length;
@@ -364,12 +396,22 @@ function renderList() {
     b.addEventListener('click', () => startTest(gid));
     return el('li', null, b);
   };
+  const reviewItem = (set) => {
+    const r = tests()['r:' + set.id];
+    const b = el('button', { type: 'button', class: 'gitem gtest', 'data-review': set.id },
+      el('span', { class: 'gnum gtn', text: '▦' }),
+      el('span', { class: 'gtxt' }, el('span', { class: 'gt', text: set.t }), el('span', { class: 'gs', text: 'текст, пари, вибір' + (r ? ' · найкраще ' + r.best + '%' : '') }))
+    );
+    if (r) b.append(el('span', { class: 'gst', 'data-s': r.best >= 80 ? 'done' : 'learn', text: r.last + '%' }));
+    b.addEventListener('click', () => openReview(set.id));
+    return el('li', null, b);
+  };
   GROUPS.forEach((g) => {
     const ts = g.ids.map(topicOf).filter(Boolean);
     const done = ts.filter((t) => gramStatus(t.id) === 'done').length;
     kids.push(el('section', { class: 'group' },
       el('h3', null, g.t, el('span', { class: 'gcnt', text: done + ' / ' + ts.length })),
-      el('ol', { class: 'glist' }, ts.map(item), testItem(g.id, 'Тест: ' + g.t, TEST))
+      el('ol', { class: 'glist' }, ts.map(item), testItem(g.id, 'Тест: ' + g.t, TEST), REVIEW.filter((x) => x.g === g.id).map(reviewItem))
     ));
   });
   kids.push(el('section', { class: 'group' }, el('h3', { text: 'Підсумок рівня ' + LEVEL }), el('ol', { class: 'glist' }, testItem('all', 'Підсумковий тест ' + LEVEL, FINAL))));
@@ -860,7 +902,8 @@ function render() {
   const box = $('gBody');
   if (!box) return;
   let kids;
-  if (view === 'quiz' && quiz) kids = renderQuiz();
+  if (view === 'review' && reviewSet) kids = renderReview(render, reviewHooks(reviewSet));
+  else if (view === 'quiz' && quiz) kids = renderQuiz();
   else if (view === 'result' && quiz) kids = renderResult();
   else if (view === 'topic') kids = renderTopic();
   else {
