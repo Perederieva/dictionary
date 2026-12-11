@@ -42,7 +42,8 @@
    "ids": [
     "cond01",
     "cond2",
-    "cond3"
+    "cond3",
+    "condmix"
    ]
   },
   {
@@ -2667,6 +2668,195 @@
       "would not have met"
      ],
      "w": "wouldn't have + met."
+    }
+   ]
+  },
+  {
+   "id": "condmix",
+   "t": "Mixed Conditionals",
+   "s": "Минуле впливає на теперішнє, і навпаки",
+   "rule": [
+    "Mixed Conditional поєднує дві різні часові рамки: умова з однієї, результат з іншої. Є два основні типи.",
+    "Тип 1 — умова в минулому, результат зараз: If + Past Perfect, would + дієслово. If I had taken that job, I would be rich now (тоді не взяла, тому зараз не багата).",
+    "Тип 2 — умова (стан, характер) зараз, результат у минулому: If + Past Simple, would have + третя форма. If I were more careful, I wouldn't have lost my keys (я неуважна взагалі, тому й загубила).",
+    "Маркери: now, today, still, these days підказують, що результат у теперішньому. Стан чи риса характеру в умові (If I were…, If I knew…) — це тип 2.",
+    "Швидка перевірка: спитай себе, коли умова і коли результат. Обидва в минулому — Third, обидва зараз чи в майбутньому — Second. Різні часи — Mixed.",
+    "Замість would можна could або might: If I had studied medicine, I could be a doctor now.",
+    "Скорочення в розмові: If I'd known, I'd be there now. Перше 'd = had, друге 'd = would."
+   ],
+   "ex": [
+    [
+     "If I had taken that job, I would be living in London now.",
+     "Якби я взяла ту роботу, я б зараз жила в Лондоні."
+    ],
+    [
+     "If she hadn't missed the flight, she would be on the beach now.",
+     "Якби вона не спізнилася на рейс, вона б зараз була на пляжі."
+    ],
+    [
+     "If he had listened to the doctor, he would be healthier today.",
+     "Якби він послухав лікаря, він був би здоровішим сьогодні."
+    ],
+    [
+     "If I were more careful, I wouldn't have lost my keys.",
+     "Якби я була уважнішою, я б не загубила ключі."
+    ],
+    [
+     "If she spoke French, she would have got the job in Paris.",
+     "Якби вона говорила французькою, вона б отримала роботу в Парижі."
+    ],
+    [
+     "We would still be friends if we hadn't had that argument.",
+     "Ми б досі дружили, якби не та сварка."
+    ],
+    [
+     "If I didn't have a dog, I would have gone on holiday last week.",
+     "Якби в мене не було собаки, я б поїхала у відпустку минулого тижня."
+    ],
+    [
+     "If you had studied harder, you could have a better job now.",
+     "Якби ти краще вчився, зараз міг би мати кращу роботу."
+    ]
+   ],
+   "err": [
+    [
+     "If I had studied medicine, I would have been a doctor now.",
+     "If I had studied medicine, I would be a doctor now."
+    ],
+    [
+     "If I would be braver, I would have told him.",
+     "If I were braver, I would have told him."
+    ],
+    [
+     "If she hadn't lost her job, she would have lived in Kyiv now.",
+     "If she hadn't lost her job, she would be living in Kyiv now."
+    ],
+    [
+     "If we had left earlier, we wouldn't be stuck in traffic yesterday.",
+     "If we had left earlier, we wouldn't have been stuck in traffic yesterday."
+    ],
+    [
+     "If I wasn't so busy these days, I would have came to your party.",
+     "If I weren't so busy these days, I would have come to your party."
+    ]
+   ],
+   "q": [
+    {
+     "k": "p",
+     "s": "If I had studied medicine, I ___ a doctor now.",
+     "o": [
+      "would be",
+      "would have been",
+      "will be"
+     ],
+     "w": "Умова в минулому, результат зараз: would + дієслово."
+    },
+    {
+     "k": "p",
+     "s": "If she weren't so shy, she ___ the party last night.",
+     "o": [
+      "would have enjoyed",
+      "would enjoy",
+      "enjoyed"
+     ],
+     "w": "Умова про характер зараз, результат у минулому: would have + V3."
+    },
+    {
+     "k": "p",
+     "s": "If we hadn't missed the flight, we ___ on the beach now.",
+     "o": [
+      "would be lying",
+      "would have lain",
+      "will lie"
+     ],
+     "w": "now — результат у теперішньому, тому would + V."
+    },
+    {
+     "k": "p",
+     "s": "If I spoke French, I ___ that job in Paris last year.",
+     "o": [
+      "would have got",
+      "would get",
+      "got"
+     ],
+     "w": "Умова зараз (If I spoke), результат у минулому (last year): would have + V3."
+    },
+    {
+     "k": "p",
+     "s": "If he had listened to the doctor, he ___ healthy today.",
+     "o": [
+      "would be",
+      "would have been",
+      "is"
+     ],
+     "w": "today — результат зараз: would be."
+    },
+    {
+     "k": "p",
+     "s": "I'm so tired today. If I ___ to bed earlier yesterday, I wouldn't be so tired.",
+     "o": [
+      "had gone",
+      "went",
+      "would go"
+     ],
+     "w": "Умова у минулому (yesterday) — Past Perfect."
+    },
+    {
+     "k": "p",
+     "s": "If I didn't have a dog, I ___ on holiday last week.",
+     "o": [
+      "would have gone",
+      "would go",
+      "had gone"
+     ],
+     "w": "Стан зараз (didn't have), результат у минулому: would have + V3."
+    },
+    {
+     "k": "t",
+     "s": "If I ___ (take) that job, I would be living in London now.",
+     "a": [
+      "had taken",
+      "'d taken"
+     ],
+     "w": "Умова в минулому — Past Perfect."
+    },
+    {
+     "k": "t",
+     "s": "If she ___ (not / be) so lazy, she would have passed the exam.",
+     "a": [
+      "weren't",
+      "were not",
+      "wasn't",
+      "was not"
+     ],
+     "w": "Риса характеру зараз — Past Simple (were після if)."
+    },
+    {
+     "k": "t",
+     "s": "If we ___ (leave) earlier, we wouldn't be stuck in traffic now.",
+     "a": [
+      "had left",
+      "'d left"
+     ],
+     "w": "Умова в минулому — Past Perfect."
+    },
+    {
+     "k": "t",
+     "s": "He would be fitter now if he ___ (not / stop) going to the gym.",
+     "a": [
+      "hadn't stopped",
+      "had not stopped"
+     ],
+     "w": "Дія в минулому — Past Perfect у запереченні."
+    },
+    {
+     "k": "t",
+     "s": "If I ___ (be) braver, I would have told him the truth.",
+     "a": [
+      "were",
+      "was"
+     ],
+     "w": "Стан зараз — Past Simple (were)."
     }
    ]
   },

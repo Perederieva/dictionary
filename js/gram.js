@@ -227,6 +227,35 @@ function startMix() {
   render();
 }
 
+const OPEN_KEY = 'slovnychok.gopen';
+
+function openGroups() {
+  try {
+    const v = JSON.parse(localStorage.getItem(OPEN_KEY) || '[]');
+    return new Set(Array.isArray(v) ? v : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function setGroupOpen(id, on) {
+  const s = openGroups();
+  if (on === s.has(id)) return;
+  if (on) s.add(id);
+  else s.delete(id);
+  try {
+    localStorage.setItem(OPEN_KEY, JSON.stringify(Array.from(s)));
+  } catch (e) { }
+}
+
+let listY = 0;
+let lastView = 'list';
+let restoring = false;
+
+window.addEventListener('scroll', () => {
+  if (view === 'list' && lastView === 'list' && !restoring) listY = window.scrollY;
+}, { passive: true });
+
 const tests = () => (state.gram._t && typeof state.gram._t === 'object' ? state.gram._t : {});
 
 function startTest(gid) {
@@ -265,7 +294,7 @@ function openReview(id) {
 
 function reviewHooks(id) {
   return {
-    exit: () => { leaveReview(); view = 'list'; render(); window.scrollTo(0, 0); },
+    exit: () => { leaveReview(); view = 'list'; render(); },
     again: () => openReview(id),
     done: (pct) => {
       const all = Object.assign({}, tests());
@@ -416,10 +445,13 @@ function renderList() {
   GROUPS.forEach((g) => {
     const ts = g.ids.map(topicOf).filter(Boolean);
     const done = ts.filter((t) => gramStatus(t.id) === 'done').length;
-    kids.push(el('section', { class: 'group' },
-      el('h3', null, g.t, el('span', { class: 'gcnt', text: done + ' / ' + ts.length })),
+    const due = ts.filter((t) => gramStatus(t.id) === 'due').length;
+    const acc = el('details', { class: 'group gacc', 'data-g': g.id, open: openGroups().has(g.id) },
+      el('summary', null, el('span', { class: 'gacc-t', text: g.t }), due ? el('span', { class: 'gacc-due', text: 'повторити ' + due }) : null, el('span', { class: 'gcnt', text: done + ' / ' + ts.length })),
       el('ol', { class: 'glist' }, ts.map(item), testItem(g.id, 'Тест: ' + g.t, TEST), REVIEW.filter((x) => x.g === g.id).map(reviewItem))
-    ));
+    );
+    acc.addEventListener('toggle', () => setGroupOpen(g.id, acc.open));
+    kids.push(acc);
   });
   kids.push(el('section', { class: 'group' }, el('h3', { text: 'Підсумок рівня ' + LEVEL }), el('ol', { class: 'glist' }, testItem('all', 'Підсумковий тест ' + LEVEL, FINAL), REVIEW.filter((x) => x.g === 'all').map(reviewItem))));
   kids.push(el('section', { class: 'group gcheat' },
@@ -882,6 +914,7 @@ function renderResult() {
       return el('li', null, b, el('span', { class: 'gst', 'data-s': st, text: x.r + ' з ' + x.n }));
     });
   }
+  kids.push(backBtn('Усі теми', () => { view = 'list'; quiz = null; render(); }));
   kids.push(el('div', { class: 'box gres' },
     el('h2', { text: head }),
     quiz.test ? el('p', { class: 'gs', text: (quiz.test === 'all' ? 'Підсумковий тест ' + LEVEL : 'Тест: ' + (GROUPS.find((g) => g.id === quiz.test) || {}).t) + ' · найкраще ' + (tests()[quiz.test] || {}).best + '%' }) : null,
@@ -918,6 +951,15 @@ function render() {
     kids = renderList();
   }
   box.replaceChildren(...kids.filter((k) => k != null));
+  const was = lastView;
+  lastView = view;
+  if (view === 'list' && was !== 'list') {
+    restoring = true;
+    requestAnimationFrame(() => {
+      window.scrollTo(0, listY);
+      requestAnimationFrame(() => { restoring = false; });
+    });
+  }
 }
 
 export function renderGram() {
