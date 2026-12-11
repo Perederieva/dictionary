@@ -141,6 +141,7 @@
             <button type="button" role="menuitemradio" data-mode="pairs">Пари</button>
             <button type="button" role="menuitemradio" data-mode="build">Скласти речення</button>
             <button type="button" role="menuitemradio" data-mode="mix">Мікс</button>
+            <button type="button" role="menuitem" id="vexOpen" class="ai-only">Мої вправи</button>
           </div>
           <div class="pop" id="mixMenu" role="group" aria-label="Що змішати" hidden>
             <label><input type="checkbox" data-m="type"> Писати</label>
@@ -209,6 +210,11 @@
             <ol class="story-q" id="storyQ"></ol>
             <div class="aistatus" id="storyStatus" aria-live="polite" hidden></div>
             <p class="note" id="storyMsg"></p>
+          </section>
+
+          <section class="story vex" id="vexBox" hidden>
+            <div class="story-head" id="vexHead"></div>
+            <div id="vexBody"></div>
           </section>
 
           <div id="stage">

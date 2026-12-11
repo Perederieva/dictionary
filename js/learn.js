@@ -177,6 +177,22 @@ function nextFor(p, g, isNew) {
   return { b: 0, days: 0 };
 }
 
+export function rateByExercise(list) {
+  let n = 0;
+  list.forEach((x) => {
+    const c = state.cards.find((y) => y.id === x.c);
+    if (!c || c.done) return;
+    const d = c.ue ? 'ue' : c.eu ? 'eu' : '';
+    if (!d || c[d].d > today()) return;
+    if (!x.ok) c.lapses = (c.lapses || 0) + 1;
+    const nx = nextFor(c[d], x.ok ? 'know' : 'again', false);
+    c[d] = { b: nx.b, d: addDays(today(), nx.days) };
+    markCard(c);
+    n++;
+  });
+  return n;
+}
+
 function currentCard() {
   while (session.queue.length && !state.cards.some((x) => x.id === session.queue[0].id && !x.done)) session.queue.shift();
   const item = session.queue[0];

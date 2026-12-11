@@ -96,6 +96,12 @@ export async function aiGram(topic, samples, words, n, signal) {
   return Array.isArray(data.items) ? data.items : [];
 }
 
+export async function aiExercise(kind, cards, signal) {
+  const data = await post({ task: 'exercise', kind: kind, words: cards.slice(0, 12).map((c) => ({ en: String(c.en).slice(0, 120), uk: String(c.uk || '').slice(0, 160) })) }, signal);
+  if (!data.exercise) throw Object.assign(new Error('empty'), { code: 'provider' });
+  return data.exercise;
+}
+
 export const aiLock = { panel: false };
 
 const RETRY = ['provider_busy', 'provider_limit', 'network', 'server'];

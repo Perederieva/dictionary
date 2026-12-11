@@ -787,3 +787,27 @@ body.sheet-open { overflow: hidden; }
 .rnum2 { position: absolute; top: 10px; left: 18px; font: 600 .75rem var(--f-mono); color: var(--accent); }
 .rkw { align-self: flex-start; margin: 0; padding: 2px 10px; border-radius: 6px; background: var(--accent-tint); color: var(--accent); font: 700 .8125rem var(--f-mono); letter-spacing: .06em; }
 .rinw { width: min(100%, 22ch); text-align: left; }
+
+#learn.vex-open > *:not(#modeSeg):not(#modeMenu):not(#mixMenu):not(#vexBox) { display: none !important; }
+.vex { display: flex; flex-direction: column; gap: 12px; }
+#vexBody { display: flex; flex-direction: column; gap: 12px; }
+.vex-new { min-height: 52px; }
+.vex-item { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.vex-t { margin: 0; font: 600 1.125rem var(--f-word); }
+.vex-w { margin: 0; font-size: .875rem; color: var(--muted); overflow-wrap: anywhere; }
+.vex-acts { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.vex-h { margin: 8px 0 0; font: 600 .9375rem var(--f-ui); }
+.vex-sel, .vex-q { min-height: 48px; border-radius: 12px; border: 1px solid var(--edge2); background: var(--panel); color: var(--ink); font: 500 1rem var(--f-ui); padding: 0 12px; width: 100%; }
+.vex-list { max-height: 320px; overflow-y: auto; border-radius: 14px; background: var(--panel); display: flex; flex-direction: column; }
+.vex-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; min-height: 48px; cursor: pointer; }
+.vex-row + .vex-row { border-top: 1px solid var(--edge); }
+.vex-row input { width: 20px; height: 20px; flex: none; }
+.vex-en { font: 600 1rem var(--f-word); }
+.vex-uk { color: var(--muted); font-size: .875rem; margin-left: auto; text-align: right; }
+.vex-count { margin: 0; }
+.vex-kinds { display: flex; flex-direction: column; gap: 8px; }
+.vex-kind { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--panel); cursor: pointer; }
+.vex-kind input { margin-top: 3px; width: 20px; height: 20px; flex: none; }
+.vex-kind span { display: flex; flex-direction: column; gap: 2px; }
+.vex-kind small { color: var(--muted); font-size: .8125rem; }
+.vex-go { min-height: 52px; }

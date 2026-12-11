@@ -10,6 +10,7 @@ import { initLists, bindLists, renderWords, renderLearned, setAddOpen } from './
 import { bindAccess, renderAccess, linkFor, bindTheme } from './access.js';
 import { initTeacher, bindTeacher, renderTeacher } from './teacher.js';
 import { retagOld } from './retag.js';
+import { bindVex } from './vex.js';
 import { renderStats, bindStats } from './stats.js';
 
 const KEY_STORE = 'slovnychok.k';
@@ -126,6 +127,7 @@ function bindStudent() {
   $('secDict').addEventListener('click', () => { if (sec !== 'dict') { setSec('dict'); window.scrollTo(0, 0); } });
   $('secGram').addEventListener('click', () => { if (sec !== 'gram') { setSec('gram'); window.scrollTo(0, 0); } });
   bindLearn();
+  bindVex();
   bindLists();
   bindStats();
   bindAccess();

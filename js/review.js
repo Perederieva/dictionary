@@ -14,6 +14,17 @@ export function startReview(set, h) {
   };
 }
 
+export function reviewOutcomes() {
+  const out = [];
+  rv.set.parts.forEach((p, i) => {
+    const d = rv.data[i];
+    if (p.k === 'gap') p.gaps.forEach((g, n) => { if (g.c) out.push({ c: g.c, ok: !!(d.res && d.res[n]) }); });
+    else if (p.k === 'match') p.left.forEach((x, n) => { if (p.cs && p.cs[n]) out.push({ c: p.cs[n], ok: !!(d.res && d.res[n]) }); });
+    else if (p.k === 'mix') d.items.forEach((x) => { if (x.q.c) out.push({ c: x.q.c, ok: x.given !== null && x.opts.find((o) => o.ok).t === x.given }); });
+  });
+  return out;
+}
+
 export function reviewActive() {
   return !!rv;
 }
@@ -254,7 +265,7 @@ export function renderReview(rerender, hooks) {
   const { el } = h;
   const kids = [];
   const set = rv.set;
-  const stop = el('button', { type: 'button', class: 'act gback', text: '← Усі теми' });
+  const stop = el('button', { type: 'button', class: 'act gback', text: hooks.exitText || '← Усі теми' });
   stop.addEventListener('click', hooks.exit);
   kids.push(el('div', { class: 'gqhead' }, stop, el('span', { class: 'gcount', text: rv.stage === 'result' ? 'Підсумок' : 'Частина ' + (rv.part + 1) + ' / ' + set.parts.length })));
   const fill = el('i');
@@ -284,7 +295,7 @@ export function renderReview(rerender, hooks) {
     }
     const again = el('button', { type: 'button', class: 'btn', text: 'Ще раз' });
     again.addEventListener('click', hooks.again);
-    const back = el('button', { type: 'button', class: 'btn primary', text: 'До тем' });
+    const back = el('button', { type: 'button', class: 'btn primary', text: hooks.backText || 'До тем' });
     back.addEventListener('click', hooks.exit);
     kids.push(el('div', { class: 'gacts' }, back, again));
     return kids;
@@ -371,7 +382,7 @@ function advance(hooks, rerender) {
       r += s.r;
       n += s.n;
     });
-    hooks.done(Math.round((r / Math.max(n, 1)) * 100));
+    hooks.done(Math.round((r / Math.max(n, 1)) * 100), reviewOutcomes());
   } else {
     rv.part++;
     rv.stage = 'work';
