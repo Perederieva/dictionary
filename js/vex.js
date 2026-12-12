@@ -202,7 +202,6 @@ function createScreen() {
     return el('label', { class: 'vex-kind' }, r, el('span', null, el('b', { text: k.t }), el('small', { text: k.s })));
   })));
 
-  kids.push(el('h4', { class: 'vex-h', text: '3. Генерація' }));
   const go = el('button', { type: 'button', class: 'btn primary vex-go', text: 'Згенерувати' });
   const status = el('div', { class: 'aistatus', 'aria-live': 'polite', hidden: true });
   const note = el('p', { class: 'note vex-msg', text: msg });
