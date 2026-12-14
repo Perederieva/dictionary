@@ -822,9 +822,10 @@ body.sheet-open { overflow: hidden; }
 .gacc > summary .gcnt { float: none; font: 500 .75rem var(--f-mono); color: var(--muted); }
 .gacc > .glist { padding: 0 8px 10px; }
 .gqhead, .gback { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: none; }
-.gqhead { padding: 8px 0; }
+.gqhead { padding: 13px 0; }
 .gqhead .gback { position: static; width: auto; align-self: auto; padding-top: 0; padding-bottom: 0; }
-.gback { align-self: stretch; width: 100%; text-align: left; padding-top: 10px; padding-bottom: 10px; }
-.gqhead::before, .gback::before { content: ''; position: absolute; left: -24px; right: -24px; top: 0; height: calc(100% + 40px); z-index: -1; pointer-events: none; background: linear-gradient(to bottom, var(--sbg, var(--bg)) 0, var(--sbg, var(--bg)) 42%, transparent 100%), linear-gradient(to bottom, color-mix(in srgb, var(--accent-fill) 30%, transparent) 0, transparent 100%); }
+.gback { align-self: stretch; width: 100%; text-align: left; padding-top: 15px; padding-bottom: 15px; }
+.gqhead::before, .gback::before { content: ''; position: absolute; left: -24px; right: -24px; top: 0; height: calc(100% + 40px); z-index: -1; pointer-events: none; opacity: 0; transition: opacity .25s ease; background: linear-gradient(to bottom, var(--sbg, var(--bg)) 0, var(--sbg, var(--bg)) 42%, transparent 100%), linear-gradient(to bottom, color-mix(in srgb, var(--accent-fill) 30%, transparent) 0, transparent 100%); }
 .gqhead .gback::before { content: none; }
+.gqhead.stuck::before, .gback.stuck::before { opacity: 1; }
 .vex { --sbg: var(--panel); }

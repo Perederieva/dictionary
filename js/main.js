@@ -315,4 +315,21 @@ function boot() {
   else showView('hello');
 }
 
+function bindStickyBars() {
+  let queued = false;
+  const update = () => {
+    queued = false;
+    document.querySelectorAll('.gqhead, .gback').forEach((n) => {
+      if (n.parentElement && n.parentElement.classList.contains('gqhead')) return;
+      const top = parseFloat(getComputedStyle(n).top) || 0;
+      n.classList.toggle('stuck', window.scrollY > 0 && n.getBoundingClientRect().top <= top + 0.5);
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+}
+
+bindStickyBars();
 boot();
