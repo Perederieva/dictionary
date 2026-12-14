@@ -48,7 +48,7 @@ function candidates() {
 
 function pick(reset) {
   if (reset) {
-    cr.sel = new Set(shuffle(candidates()).slice(0, 8).map((c) => c.id));
+    cr.sel = new Set();
   }
 }
 
