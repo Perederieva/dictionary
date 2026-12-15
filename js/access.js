@@ -44,7 +44,22 @@ export function applyTheme(value) {
   themeColor();
 }
 
+export function applySkin(value) {
+  const v = value === 'a' || value === 'c' ? value : '';
+  if (v) document.documentElement.setAttribute('data-skin', v);
+  else document.documentElement.removeAttribute('data-skin');
+  document.querySelectorAll('#skinSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skin === v)));
+  themeColor();
+}
+
 export function bindTheme() {
+  applySkin(getPrefs().skin);
+  document.querySelectorAll('#skinSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      setPref('skin', b.dataset.skin);
+      applySkin(b.dataset.skin);
+    });
+  });
   applyTheme(getPrefs().theme);
   document.querySelectorAll('#themeSeg button').forEach((b) => {
     b.addEventListener('click', () => {

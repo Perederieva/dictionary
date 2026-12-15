@@ -17,8 +17,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' rx='3' fill='%232B5896'/%3E%3Crect x='3' y='12' width='26' height='2' fill='%23E0807A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:wght@400;600&family=Onest:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:wght@400;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/skins.css">
 <script src="js/theme.js"></script>
 </head>
 <body>
@@ -497,6 +498,16 @@
           <section class="group">
             <h3>Сповіщення</h3>
             <div class="block" id="pushBox"></div>
+          </section>
+
+          <section class="group">
+            <h3>Вигляд</h3>
+            <div class="seg3" id="skinSeg" role="group" aria-label="Вигляд">
+              <button type="button" data-skin="">Поточний</button>
+              <button type="button" data-skin="a">A</button>
+              <button type="button" data-skin="c">C</button>
+            </div>
+            <p class="note">A: редакційний, шрифт із засічками, лінії замість карток. C: яскравий, кольорові блоки й товсті контури. Темна й світла теми працюють в обох.</p>
           </section>
 
           <section class="group">

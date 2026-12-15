@@ -18,9 +18,12 @@ export function setPref(name, value) {
 }
 
 export function clearPrefs() {
-  const theme = getPrefs().theme;
+  const keep = {};
+  const cur = getPrefs();
+  if (cur.theme) keep.theme = cur.theme;
+  if (cur.skin) keep.skin = cur.skin;
   try {
-    if (theme) localStorage.setItem(KEY, JSON.stringify({ theme: theme }));
+    if (Object.keys(keep).length) localStorage.setItem(KEY, JSON.stringify(keep));
     else localStorage.removeItem(KEY);
   } catch (e) { }
 }

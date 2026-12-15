@@ -1,9 +1,10 @@
-const CACHE = 'slovnychok-2.13.3';
+const CACHE = 'slovnychok-2.14.0';
 const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/styles.css',
+  'css/skins.css',
   'js/access.js',
   'js/ai.js',
   'js/cats.js',
