@@ -10,10 +10,11 @@ const MAX_WORDS = 12;
 const MIN_WORDS = 3;
 const KINDS = [
   { id: 'gap', t: 'Текст із пропусками', s: 'Коротка історія, у якій треба вписати твої слова' },
+  { id: 'bank', t: 'Текст зі списком слів', s: 'Історія з пропусками, слова з готового списку треба розкласти по тексту' },
   { id: 'match', t: 'Поєднай половинки', s: 'Речення розрізані навпіл, поєднай початок із закінченням' },
   { id: 'mix', t: 'Вибір', s: 'Речення з пропуском і чотирма варіантами' }
 ];
-const KIND_NAME = { gap: 'Текст', match: 'Пари', mix: 'Вибір' };
+const KIND_NAME = { gap: 'Текст', bank: 'Список слів', match: 'Пари', mix: 'Вибір' };
 
 let screen = 'list';
 let cr = null;
@@ -66,8 +67,8 @@ function toExercise(kind, data, cards) {
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const cid = (wi) => (cards[wi] ? cards[wi].id : '');
   let part;
-  if (kind === 'gap') {
-    part = { k: 'gap', title: 'Встав пропущені слова. У дужках підказка українською', text: data.text, gaps: data.gaps.map((g) => ({ a: g.a, h: g.h, c: cid(g.wi) })) };
+  if (kind === 'gap' || kind === 'bank') {
+    part = { k: 'gap', bank: kind === 'bank', title: kind === 'bank' ? 'Встав слова зі списку у відповідні пропуски' : 'Встав пропущені слова. У дужках підказка українською', text: data.text, gaps: data.gaps.map((g) => ({ a: g.a, h: g.h, c: cid(g.wi) })) };
   } else if (kind === 'match') {
     const ok = data.pairs.filter((x) => cards[x.wi] && hasEntry(x.left + ' ' + x.right, cards[x.wi].en));
     if (ok.length < 3) throw Object.assign(new Error('bad_ex'), { code: 'provider' });
@@ -239,7 +240,7 @@ function createScreen() {
     const t0 = Date.now();
     const tick = setInterval(() => { text.textContent = 'ШІ складає вправу… ' + Math.round((Date.now() - t0) / 1000) + ' с'; }, 1000);
     try {
-      const data = await withRetry((sg) => aiExercise(cr.kind, cards, sg), mine.signal, (sec) => { text.textContent = 'ШІ зайнятий, повторю за ' + sec + ' с'; });
+      const data = await withRetry((sg) => aiExercise(cr.kind === 'bank' ? 'gap' : cr.kind, cards, sg), mine.signal, (sec) => { text.textContent = 'ШІ зайнятий, повторю за ' + sec + ' с'; });
       const ex = toExercise(cr.kind, data, cards);
       await setGramAi(PREFIX + ex.id, [ex]);
       clearInterval(tick);

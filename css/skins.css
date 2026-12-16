@@ -327,3 +327,5 @@ html[data-skin="c"] .rchip.sel { background: var(--c-butter); color: var(--c-ink
 html[data-skin="c"] .rbank { background: var(--c-mint); border: 2px solid var(--edge2); border-radius: 18px; }
 html[data-skin="c"] .rbank .rchip { color: var(--c-ink); background: #fff; }
 html[data-skin="c"] .rgapb { border: 2px dashed var(--edge2); border-radius: 10px; background: var(--panel); }
+
+html[data-skin="c"] input[type="checkbox"], html[data-skin="c"] input[type="radio"] { accent-color: var(--accent-fill); }

@@ -43,7 +43,7 @@ function prep(p, h) {
   }
   if (p.k === 'extra') return { pick: p.lines.map(() => -1), res: null, exp: {}, busy: {} };
   if (p.k === 'key') return { vals: p.items.map(() => ''), res: null, exp: {}, busy: {} };
-  return { vals: p.gaps.map(() => ''), res: null, exp: {}, busy: {}, bank: false, sel: -1, at: p.gaps.map(() => -1), chips: h.shuffle(p.gaps.map((g, i) => i)) };
+  return { vals: p.gaps.map(() => ''), res: null, exp: {}, busy: {}, bank: !!p.bank, sel: -1, at: p.gaps.map(() => -1), chips: h.shuffle(p.gaps.map((g, i) => i)) };
 }
 
 function explainBox(h, d, key, info, rerender) {
