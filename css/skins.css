@@ -37,23 +37,23 @@ html[data-skin="c"] {
 html[data-skin="c"][data-theme="dark"] {
   --bg: #12132A; --panel: #1D1F3F; --sunken: #262850; --track: #2E3160; --raised: #262850;
   --ink: #ECEBFF; --muted: #B6B5DC; --muted2: #D0CFF0; --edge: #34376B; --edge2: #5A5FA8;
-  --accent: #B3B9FF; --accent-fill: #E6CF7E; --on-accent: #1C1B10; --accent-tint: #2B2F78;
+  --accent: #C4CAFF; --accent-fill: #AEB8FF; --on-accent: #15163A; --accent-tint: #2B2F78;
   --ok: #86D1B5; --ok-bg: #17382E; --warn: #E6CF7E; --warn-bg: #3A3317; --bad: #E8A38C; --bad-bg: #3F2523;
   --note-bg: #2E2A14; --flame: #F59E6B; --nav: #1D1F3F;
   --shadow: 4px 4px 0 #070815; --shadow-sm: 2px 2px 0 #070815;
   --hd: #2E3590; --hd2: #242A78; --sh: #070815; --sglow: #4F5BD5;
-  --c-butter: #E6CF7E; --c-mint: #86D1B5; --c-coral: #E8A38C; --c-pink: #E4A9C7; --c-ink: #14152A;
+  --c-butter: #AEB8FF; --c-mint: #86D1B5; --c-coral: #E8A38C; --c-pink: #E4A9C7; --c-ink: #14152A;
 }
 @media (prefers-color-scheme: dark) {
   html[data-skin="c"]:not([data-theme="light"]) {
     --bg: #12132A; --panel: #1D1F3F; --sunken: #262850; --track: #2E3160; --raised: #262850;
     --ink: #ECEBFF; --muted: #B6B5DC; --muted2: #D0CFF0; --edge: #34376B; --edge2: #5A5FA8;
-    --accent: #B3B9FF; --accent-fill: #E6CF7E; --on-accent: #1C1B10; --accent-tint: #2B2F78;
+    --accent: #C4CAFF; --accent-fill: #AEB8FF; --on-accent: #15163A; --accent-tint: #2B2F78;
     --ok: #86D1B5; --ok-bg: #17382E; --warn: #E6CF7E; --warn-bg: #3A3317; --bad: #E8A38C; --bad-bg: #3F2523;
     --note-bg: #2E2A14; --flame: #F59E6B; --nav: #1D1F3F;
     --shadow: 4px 4px 0 #070815; --shadow-sm: 2px 2px 0 #070815;
     --hd: #2E3590; --hd2: #242A78; --sh: #070815; --sglow: #4F5BD5;
-    --c-butter: #E6CF7E; --c-mint: #86D1B5; --c-coral: #E8A38C; --c-pink: #E4A9C7; --c-ink: #14152A;
+    --c-butter: #AEB8FF; --c-mint: #86D1B5; --c-coral: #E8A38C; --c-pink: #E4A9C7; --c-ink: #14152A;
   }
 }
 
@@ -196,3 +196,29 @@ html[data-skin="c"] .stat strong { font-family: 'Unbounded', var(--f-ui); }
 html[data-skin="c"] .gprog { height: 12px; border: 2px solid var(--edge2); border-radius: 999px; background: var(--panel); }
 html[data-skin="c"] .gprog i { border-radius: 0; }
 html[data-skin="c"] .sheet-bar { border-bottom: 2px solid var(--edge2); }
+
+.ic-c { display: none; }
+html[data-skin="c"] .tabs .ic-0 { display: none; }
+html[data-skin="c"] .tabs .ic-c { display: block; }
+html[data-skin="c"] .tabs { display: flex; gap: 2px; padding: 6px; }
+html[data-skin="c"] .tabs button { flex: 1 1 0; min-width: 0; flex-direction: row; gap: 8px; min-height: 52px; color: var(--ink); transition: flex-grow .2s ease; }
+html[data-skin="c"] .tabs button svg { width: 24px; height: 24px; stroke-width: 2; }
+html[data-skin="c"] .tabs button span { display: none; font: 700 .8125rem var(--f-ui); white-space: nowrap; }
+html[data-skin="c"] .tabs button[aria-selected="true"] { flex: 0 0 auto; padding: 0 14px; background: var(--c-butter); color: var(--c-ink); border: 2px solid var(--edge2); }
+html[data-skin="c"] .tabs button[aria-selected="true"] span { display: inline; }
+html[data-skin="c"] .grades { gap: 10px; }
+html[data-skin="c"] .grade { min-height: 54px; border: 2px solid var(--edge2); border-radius: 18px; box-shadow: var(--shadow-sm); background: var(--panel); color: var(--ink); }
+html[data-skin="c"] .grade strong { font-weight: 700; font-size: 1rem; }
+html[data-skin="c"] .grade.bad { border-color: var(--bad); color: var(--bad); }
+html[data-skin="c"] .grade.warn { border-color: var(--warn); color: var(--warn); }
+html[data-skin="c"] .grade.ok { background: var(--accent-fill); color: var(--on-accent); border-color: var(--edge2); box-shadow: 3px 3px 0 var(--sh); }
+html[data-skin="c"] .btn { min-height: 54px; border-radius: 18px; }
+html[data-skin="c"] .btn.sm { min-height: 38px; border-radius: 999px; }
+html[data-skin="c"] .sum { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-skin="c"] .sum span { display: inline-flex; gap: 6px; align-items: baseline; padding: 5px 12px; border: 2px solid var(--edge2); border-radius: 999px; font-weight: 600; color: var(--c-ink); }
+html[data-skin="c"] .sum span:nth-child(1) { background: var(--c-pink); }
+html[data-skin="c"] .sum span:nth-child(2) { background: var(--c-mint); }
+html[data-skin="c"] .sum span:nth-child(3) { background: var(--c-butter); }
+html[data-skin="c"] .sum strong { color: var(--c-ink); }
+html[data-skin="c"] #bar { background: var(--accent-fill); border-right: 2px solid var(--edge2); }
+html[data-skin="c"] #left { font-weight: 700; color: var(--ink); }
