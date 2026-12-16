@@ -302,3 +302,22 @@ html[data-skin="c"][data-theme="dark"] .gacc-p { border: 0; background: rgba(20,
   html[data-skin="c"]:not([data-theme="light"]) .gacc-p { border: 0; background: rgba(20,21,42,.28); }
 }
 html[data-skin="c"] .gacc .gitem .gst[data-s="new"], html[data-skin="c"] .gacc .gitem .gst[data-s="due"], html[data-skin="c"] .gacc .gitem .gst[data-s="learn"], html[data-skin="c"] .gacc .gitem .gst[data-s="done"] { color: #14152A !important; }
+
+html[data-skin="c"] .chip svg { width: 17px; height: 17px; color: var(--c-ink); stroke: var(--c-ink); }
+html[data-skin="c"] .chip svg [fill]:not([fill="none"]) { fill: var(--c-ink); }
+html[data-skin="c"] .chip.done, html[data-skin="c"] #chipToday.done { color: var(--c-ink); }
+html[data-skin="c"] .gsum { background: var(--c-butter); color: var(--c-ink); border: 2px solid var(--edge2); box-shadow: 4px 4px 0 var(--sh); padding: 18px 20px; }
+html[data-skin="c"] .gsum .gsumt { font-size: 1rem; color: var(--c-ink); }
+html[data-skin="c"] .gsum .gsumt b { font: 600 1.75rem 'Unbounded', var(--f-ui); letter-spacing: -.02em; margin-right: 4px; }
+html[data-skin="c"] .gsum .gbar, html[data-skin="c"] .gsum .gseg { height: 14px; gap: 3px; background: rgba(255,255,255,.6); border: 2px solid var(--edge2); border-radius: 999px; overflow: hidden; }
+html[data-skin="c"] .gsum .glegend, html[data-skin="c"] .gsum .glegend li, html[data-skin="c"] .gsum .note { color: var(--c-ink); }
+html[data-skin="c"][data-theme="dark"] .gsum { border-color: transparent; box-shadow: 0 4px 0 #070815; }
+html[data-skin="c"] #chipStreak svg, html[data-skin="c"] #chipToday svg, html[data-skin="c"] #chipToday.met svg { color: var(--c-ink); }
+html[data-skin="c"] .gsum .gbar i { background: rgba(255,255,255,.6); box-shadow: none; border-radius: 999px; }
+html[data-skin="c"] .gsum .gbar i::after { background: var(--hd); }
+html[data-skin="c"] .gsum .gbar .gb-learn::after { opacity: .5; }
+html[data-skin="c"] .gsum .glegend .sw { border: 2px solid var(--edge2); }
+html[data-skin="c"] .gsum .glegend .sw[data-k="done"] { background: var(--hd); }
+html[data-skin="c"] .gsum .glegend .sw[data-k="mid"] { background: var(--hd); opacity: .5; }
+html[data-skin="c"] .gsum .glegend .sw[data-k="new"] { background: rgba(255,255,255,.6); }
+html[data-skin="c"] .gsum .glegend b { color: var(--c-ink); }
