@@ -222,3 +222,11 @@ html[data-skin="c"] .sum span:nth-child(3) { background: var(--c-butter); }
 html[data-skin="c"] .sum strong { color: var(--c-ink); }
 html[data-skin="c"] #bar { background: var(--accent-fill); border-right: 2px solid var(--edge2); }
 html[data-skin="c"] #left { font-weight: 700; color: var(--ink); }
+
+html[data-skin="c"] .progress, html[data-skin="c"] .gprog { height: 14px; border: 2px solid var(--edge2); border-radius: 999px; background: var(--panel); overflow: hidden; box-sizing: border-box; }
+html[data-skin="c"] #bar, html[data-skin="c"] .gprog i { border-radius: 999px; border-right: 0; background: var(--accent-fill); }
+html[data-skin="c"] .lvlbar { height: 18px; gap: 3px; }
+html[data-skin="c"] .seg-l { border: 2px solid var(--edge2); border-radius: 999px; background: var(--panel); box-sizing: border-box; }
+html[data-skin="c"] .seg-l::after { background: var(--accent-fill); }
+html[data-skin="c"] .lvl b { height: 8px; border: 1.5px solid var(--edge2); border-radius: 999px; background: var(--panel); box-sizing: border-box; }
+html[data-skin="c"] .lvl b.on { background: var(--accent-fill); }
