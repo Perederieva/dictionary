@@ -43,7 +43,7 @@ function prep(p, h) {
   }
   if (p.k === 'extra') return { pick: p.lines.map(() => -1), res: null, exp: {}, busy: {} };
   if (p.k === 'key') return { vals: p.items.map(() => ''), res: null, exp: {}, busy: {} };
-  return { vals: p.gaps.map(() => ''), res: null, exp: {}, busy: {} };
+  return { vals: p.gaps.map(() => ''), res: null, exp: {}, busy: {}, bank: false, sel: -1, at: p.gaps.map(() => -1), chips: h.shuffle(p.gaps.map((g, i) => i)) };
 }
 
 function explainBox(h, d, key, info, rerender) {
@@ -84,7 +84,7 @@ function textKids(text, h, gapFn) {
   return kids;
 }
 
-function gapPart(p, d, h) {
+function gapPart(p, d, h, rerender) {
   const { el } = h;
   const inputs = [];
   const done = !!d.res;
@@ -96,6 +96,21 @@ function gapPart(p, d, h) {
       const ok = d.res[i];
       wrap.append(num, el('span', { class: ok ? 'rok' : 'rbad', text: d.vals[i] || '—' }));
       if (!ok) wrap.append(' ', el('b', { class: 'gfill', text: g.a[0] }));
+    } else if (d.bank) {
+      const filled = d.at[i] !== -1;
+      const gb = el('button', { type: 'button', class: 'rgapb' + (filled ? ' on' : ''), 'aria-label': 'Пропуск ' + (i + 1), text: filled ? d.vals[i] : '' });
+      gb.addEventListener('click', () => {
+        if (filled) {
+          d.at[i] = -1;
+          d.vals[i] = '';
+        } else if (d.sel !== -1) {
+          d.at[i] = d.sel;
+          d.vals[i] = p.gaps[d.sel].a[0];
+          d.sel = -1;
+        }
+        rerender();
+      });
+      wrap.append(num, gb);
     } else {
       const inp = el('input', { type: 'text', class: 'rin', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Пропуск ' + (i + 1), value: d.vals[i] });
       inp.style.width = Math.max(5, Math.min(14, (g.w || g.a[0].length) + 2)) + 'ch';
@@ -103,10 +118,35 @@ function gapPart(p, d, h) {
       inputs.push(inp);
       wrap.append(num, inp);
     }
-    if (g.h) wrap.append(el('span', { class: 'rhint', text: ' (' + g.h + ')' }));
+    if (g.h && !d.bank) wrap.append(el('span', { class: 'rhint', text: ' (' + g.h + ')' }));
     return wrap;
   }));
-  return [body];
+  if (done) return [body];
+  const toggle = el('label', { class: 'rbanktog' });
+  const cb = el('input', { type: 'checkbox' });
+  cb.checked = d.bank;
+  cb.addEventListener('change', () => {
+    d.bank = cb.checked;
+    d.sel = -1;
+    d.at = p.gaps.map(() => -1);
+    d.vals = p.gaps.map(() => '');
+    rerender();
+  });
+  toggle.append(cb, ' Список слів замість підказок');
+  const out = [toggle];
+  if (d.bank) {
+    out.push(el('div', { class: 'rbank', role: 'group', 'aria-label': 'Слова для пропусків' }, d.chips.map((ci) => {
+      const used = d.at.indexOf(ci) !== -1;
+      const chip = el('button', { type: 'button', class: 'rchip' + (used ? ' used' : '') + (d.sel === ci ? ' sel' : ''), lang: 'en', text: p.gaps[ci].a[0], disabled: used });
+      chip.addEventListener('click', () => {
+        d.sel = d.sel === ci ? -1 : ci;
+        rerender();
+      });
+      return chip;
+    })));
+  }
+  out.push(body);
+  return out;
 }
 
 function checkGap(p, d, h) {
@@ -306,7 +346,7 @@ export function renderReview(rerender, hooks) {
   const card = el('div', { class: 'box gcard' }, el('p', { class: 'glabel', text: set.t }), el('p', { class: 'gkind', text: p.title || PARTS[p.k] }));
   if (p.k === 'gap') {
     kids.push(card);
-    gapPart(p, d, h).forEach((x) => card.append(x));
+    gapPart(p, d, h, rerender).forEach((x) => card.append(x));
     if (d.res) {
       const wrong = d.res.map((ok, i) => (ok ? null : i)).filter((i) => i !== null);
       if (wrong.length) {

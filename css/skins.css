@@ -321,3 +321,9 @@ html[data-skin="c"] .gsum .glegend .sw[data-k="done"] { background: var(--hd); }
 html[data-skin="c"] .gsum .glegend .sw[data-k="mid"] { background: var(--hd); opacity: .5; }
 html[data-skin="c"] .gsum .glegend .sw[data-k="new"] { background: rgba(255,255,255,.6); }
 html[data-skin="c"] .gsum .glegend b { color: var(--c-ink); }
+
+html[data-skin="c"] .rchip { border: 2px solid var(--edge2); font-weight: 700; }
+html[data-skin="c"] .rchip.sel { background: var(--c-butter); color: var(--c-ink); }
+html[data-skin="c"] .rbank { background: var(--c-mint); border: 2px solid var(--edge2); border-radius: 18px; }
+html[data-skin="c"] .rbank .rchip { color: var(--c-ink); background: #fff; }
+html[data-skin="c"] .rgapb { border: 2px dashed var(--edge2); border-radius: 10px; background: var(--panel); }
