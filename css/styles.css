@@ -819,6 +819,12 @@ body.sheet-open { overflow: hidden; }
 .gacc[open] > summary::before { transform: rotate(45deg); }
 .gacc-t { flex: 1; min-width: 0; }
 .gacc-due { font: 600 .6875rem var(--f-ui); padding: 2px 8px; border-radius: 6px; background: var(--accent-tint); color: var(--accent); white-space: nowrap; }
+.gacc > summary { flex-wrap: wrap; }
+.gacc-t { display: flex; flex-direction: column; gap: 2px; }
+.gacc-s { font: 400 .75rem var(--f-ui); color: var(--muted); }
+.gacc-p { flex: 0 0 100%; margin-top: 4px; }
+.word.cloze ~ .front-hint { align-self: stretch; margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: var(--sunken); border: 1px solid var(--edge2); color: var(--ink); font: 500 1rem/1.4 var(--f-ui); }
+.word.cloze ~ .front-hint::before { content: 'Підказка'; display: block; margin-bottom: 4px; font: 500 .6875rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .gacc > summary .gcnt { float: none; font: 500 .75rem var(--f-mono); color: var(--muted); }
 .gacc > .glist { padding: 0 8px 10px; }
 .gqhead, .gback { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: none; }

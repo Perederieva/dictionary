@@ -261,3 +261,21 @@ html[data-skin="c"] .card { height: clamp(300px, calc(100dvh - 560px), 400px); }
 html[data-skin="c"] .edge { white-space: nowrap; }
 html[data-skin="c"] .edge svg { display: none; }
 html[data-skin="c"] .edge[data-swipe="know"] svg { display: block; }
+
+html[data-skin="c"] .gacc > summary { flex-wrap: wrap; gap: 4px 10px; }
+html[data-skin="c"] .gacc-s { color: var(--c-ink); opacity: .75; font-weight: 500; }
+html[data-skin="c"] .gacc-n { font-family: 'Unbounded', var(--f-ui); letter-spacing: -.02em; }
+html[data-skin="c"] .gacc-p { height: 12px; margin: 4px 0 2px; border: 2px solid var(--edge2); background: rgba(255,255,255,.55); }
+html[data-skin="c"] .gacc-p i { background: var(--hd); }
+html[data-skin="c"] .gacc-due { background: #14152A; color: #fff; border-color: #14152A; }
+html[data-skin="c"] .word.cloze ~ .front-hint { background: var(--c-mint); color: var(--c-ink); border: 2px solid var(--edge2); border-radius: 16px; font-weight: 600; }
+html[data-skin="c"] .word.cloze ~ .front-hint::before { color: var(--c-ink); opacity: .7; }
+html[data-skin="c"][data-theme="dark"] .gacc .gitem { background: #12132A; color: #fff; border-color: #12132A; }
+html[data-skin="c"][data-theme="dark"] .gacc .gitem .gs, html[data-skin="c"][data-theme="dark"] .gacc .gitem .gst { color: #C9CCF0; }
+html[data-skin="c"][data-theme="dark"] .gacc-p { background: rgba(20,21,42,.25); border-color: #14152A; }
+@media (prefers-color-scheme: dark) {
+  html[data-skin="c"]:not([data-theme="light"]) .gacc-due { background: #14152A; color: #fff; }
+  html[data-skin="c"]:not([data-theme="light"]) .gacc .gitem { background: #12132A; color: #fff; border-color: #12132A; }
+  html[data-skin="c"]:not([data-theme="light"]) .gacc .gitem .gs, html[data-skin="c"]:not([data-theme="light"]) .gacc .gitem .gst { color: #C9CCF0; }
+  html[data-skin="c"]:not([data-theme="light"]) .gacc-p { background: rgba(20,21,42,.25); border-color: #14152A; }
+}

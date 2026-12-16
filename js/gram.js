@@ -446,8 +446,11 @@ function renderList() {
     const ts = g.ids.map(topicOf).filter(Boolean);
     const done = ts.filter((t) => gramStatus(t.id) === 'done').length;
     const due = ts.filter((t) => gramStatus(t.id) === 'due').length;
+    const learning = ts.filter((t) => recOf(t.id) && gramStatus(t.id) !== 'done').length;
+    const pct = ts.length ? Math.round((ts.reduce((a, t) => a + Math.min((recOf(t.id) ? recOf(t.id).b : 0) / MASTER, 1), 0) / ts.length) * 100) : 0;
+    const sub = ts.length + ' ' + plural(ts.length, 'тема', 'теми', 'тем') + (learning ? ' · вчу ' + learning : '') + (done ? ' · засвоєно ' + done : '');
     const acc = el('details', { class: 'group gacc', 'data-g': g.id, open: openGroups().has(g.id) },
-      el('summary', null, el('span', { class: 'gacc-t', text: g.t }), due ? el('span', { class: 'gacc-due', text: 'повторити ' + due }) : null, el('span', { class: 'gcnt', text: done + ' / ' + ts.length })),
+      el('summary', null, el('span', { class: 'gacc-t' }, el('span', { class: 'gacc-n', text: g.t }), el('small', { class: 'gacc-s', text: sub })), due ? el('span', { class: 'gacc-due', text: 'повторити ' + due }) : null, el('span', { class: 'gcnt', text: pct + '%' }), el('div', { class: 'gprog gacc-p' }, (() => { const f = el('i'); f.style.width = pct + '%'; return f; })())),
       el('ol', { class: 'glist' }, ts.map(item), testItem(g.id, 'Тест: ' + g.t, TEST), REVIEW.filter((x) => x.g === g.id).map(reviewItem))
     );
     acc.addEventListener('toggle', () => setGroupOpen(g.id, acc.open));
