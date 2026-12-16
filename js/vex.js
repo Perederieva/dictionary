@@ -52,6 +52,16 @@ function pick(reset) {
   }
 }
 
+function hasEntry(text, en) {
+  const low = String(text).toLowerCase();
+  const alts = String(en).toLowerCase().replace(/\([^)]*\)/g, ' ').split('/');
+  return alts.some((alt) => {
+    const toks = alt.split(/[^a-z']+/).filter((t) => t.length >= 3 && !['sth', 'sb', 'smb', 'swh', 'one', 'doing', 'the', 'and'].includes(t));
+    if (!toks.length) return true;
+    return toks.every((t) => low.indexOf(t.slice(0, Math.max(3, t.length - 2))) !== -1);
+  });
+}
+
 function toExercise(kind, data, cards) {
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const cid = (wi) => (cards[wi] ? cards[wi].id : '');
@@ -59,6 +69,9 @@ function toExercise(kind, data, cards) {
   if (kind === 'gap') {
     part = { k: 'gap', title: 'Встав пропущені слова. У дужках підказка українською', text: data.text, gaps: data.gaps.map((g) => ({ a: g.a, h: g.h, c: cid(g.wi) })) };
   } else if (kind === 'match') {
+    const ok = data.pairs.filter((x) => cards[x.wi] && hasEntry(x.left + ' ' + x.right, cards[x.wi].en));
+    if (ok.length < 3) throw Object.assign(new Error('bad_ex'), { code: 'provider' });
+    data = Object.assign({}, data, { pairs: ok });
     const right = data.pairs.map((x) => x.right).concat(data.extra || []);
     part = { k: 'match', title: 'Поєднай початок речення із закінченням', left: data.pairs.map((x) => x.left), right: right, ans: data.pairs.map((x, i) => i), cs: data.pairs.map((x) => cid(x.wi)) };
   } else {
