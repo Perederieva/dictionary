@@ -1,4 +1,4 @@
-const CACHE = 'slovnychok-2.14.4';
+const CACHE = 'slovnychok-2.14.5';
 const SHELL = [
   './',
   'index.html',
