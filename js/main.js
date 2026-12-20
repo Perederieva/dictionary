@@ -332,4 +332,31 @@ function bindStickyBars() {
 }
 
 bindStickyBars();
+
+function fitCards() {
+  document.querySelectorAll('#stage .wrap').forEach((w) => {
+    w.style.setProperty('--fit', '1');
+    let f = 1;
+    while (w.scrollHeight > w.clientHeight + 1 && f > 0.6) {
+      f -= 0.05;
+      w.style.setProperty('--fit', f.toFixed(2));
+    }
+  });
+}
+
+function bindFit() {
+  const stage = document.getElementById('stage');
+  if (!stage) return;
+  let raf = 0;
+  const run = () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(fitCards);
+  };
+  new MutationObserver(run).observe(stage, { childList: true, subtree: true, characterData: true });
+  window.addEventListener('resize', run);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  run();
+}
+
+bindFit();
 boot();

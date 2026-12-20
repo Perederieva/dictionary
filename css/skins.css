@@ -329,3 +329,7 @@ html[data-skin="c"] .rbank .rchip { color: var(--c-ink); background: #fff; }
 html[data-skin="c"] .rgapb { border: 2px dashed var(--edge2); border-radius: 10px; background: var(--panel); }
 
 html[data-skin="c"] input[type="checkbox"], html[data-skin="c"] input[type="radio"] { accent-color: var(--accent-fill); }
+
+html[data-skin="c"] .wrap { justify-content: flex-start; }
+html[data-skin="c"] .front-hint { font-size: calc(1.25rem * var(--fit)); }
+html[data-skin="c"] .word { font-size: calc(clamp(1.9rem, 7vw, 2.6rem) * var(--fit)); }

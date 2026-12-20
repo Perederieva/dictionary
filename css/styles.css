@@ -198,15 +198,17 @@ h1 { margin: 0; font: 600 1.625rem/1.15 var(--f-word); letter-spacing: -.01em; }
 .face { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-lg); box-shadow: var(--shadow); background: var(--panel); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .back { transform: rotateY(180deg); }
 .lang { flex: none; height: 64px; display: flex; align-items: center; padding: 0 72px 0 20px; font: 500 .6875rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 22px 24px; text-align: center; overflow: auto; }
-.word { margin: 0; font: 600 clamp(1.9rem, 7vw, 2.6rem)/1.15 var(--f-word); overflow-wrap: anywhere; }
-.ex { margin: 6px 0 0; max-width: 34ch; font: italic 400 1rem/1.45 var(--f-word); color: var(--muted); }
+.wrap { --fit: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 0 22px 24px; text-align: center; overflow: auto; }
+.wrap > :first-child { margin-top: auto; }
+.wrap > :last-child { margin-bottom: auto; }
+.word { margin: 0; font: 600 clamp(1.9rem, 7vw, 2.6rem)/1.15 var(--f-word); font-size: calc(clamp(1.9rem, 7vw, 2.6rem) * var(--fit)); overflow-wrap: anywhere; }
+.ex { margin: 6px 0 0; max-width: 34ch; font: italic 400 1rem/1.45 var(--f-word); font-size: calc(1rem * var(--fit)); color: var(--muted); }
 .ipa { margin: 0; font: 400 .9375rem var(--f-mono); color: var(--muted); }
 .ctags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
 .ctags span { font-size: .75rem; padding: 4px 10px; border-radius: 12px; background: var(--sunken); color: var(--muted2); }
 .ctags span.k { background: var(--accent-tint); color: var(--accent); font-weight: 600; }
 .tnote { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--note-bg); color: var(--warn); font-size: .875rem; text-align: left; }
-.word.cloze { font-size: clamp(1.125rem, 4.6vw, 1.5rem); line-height: 1.45; font-style: italic; }
+.word.cloze { font-size: calc(clamp(1.125rem, 4.6vw, 1.5rem) * var(--fit)); line-height: 1.45; font-style: italic; }
 .word.cloze .gap { font-style: normal; letter-spacing: .08em; color: var(--accent); }
 .front-hint { margin: 6px 0 0; color: var(--muted); font-size: .9375rem; }
 .speak { position: absolute; top: 10px; right: 12px; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 22px; background: var(--sunken); color: var(--accent); cursor: pointer; }
