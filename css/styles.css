@@ -845,3 +845,6 @@ body.sheet-open { overflow: hidden; }
 .rchip.used { opacity: .35; }
 .rgapb { min-width: 6ch; min-height: 32px; padding: 0 8px; border: 0; border-bottom: 2px dashed var(--accent); border-radius: 6px 6px 0 0; background: var(--sunken); color: var(--ink); font: 600 1rem var(--f-ui); }
 .rgapb.on { border-bottom-style: solid; }
+
+.gbox { padding: 0; background: none; border: 0; box-shadow: none; display: flex; flex-direction: column; gap: 10px; }
+.gbox .grule { margin: 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--edge2); border-left: 4px solid var(--accent); border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
