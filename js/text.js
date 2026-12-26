@@ -446,3 +446,18 @@ export function diffAnswer(input, targets) {
   });
   return { mine: runs(mine), right: runs(right) };
 }
+
+export function clozeAlternatives(blank, en) {
+  const bt = canon(blank).split(' ');
+  const out = [];
+  if (!bt[0]) return out;
+  variants(expandAbbr(en)).map(canonWords).forEach((v) => {
+    const vt = v.split(' ');
+    if (vt.length < 2 || vt.length !== bt.length || vt.slice(1).some((w) => ['something', 'somebody', 'somewhere', 'doing', 'oneself'].indexOf(w) !== -1)) return;
+    const p = Math.min(3, vt[0].length, bt[0].length);
+    if (vt[0].slice(0, p) !== bt[0].slice(0, p)) return;
+    const cand = [bt[0]].concat(vt.slice(1)).join(' ');
+    if (cand !== canon(blank)) out.push(cand);
+  });
+  return out;
+}

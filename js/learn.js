@@ -1,5 +1,5 @@
 import { $, el, today, addDays, diffDays, shuffle, plural, dayText, kindCounts, icon, markOn, fmtDate } from './util.js';
-import { check, norm, canon, findCloze, expandAbbr, diffAnswer } from './text.js';
+import { check, norm, canon, findCloze, expandAbbr, diffAnswer, clozeAlternatives } from './text.js';
 import { state, activeCards, doneCards, markCard, markLog, markSettings, streakOf, matchesFilter, tagCounts, lessonCounts, setCardDef, setCardAi } from './store.js';
 import { getPrefs, setPref } from './prefs.js';
 import { aiStory, aiExplain, aiExample, aiOrder, aiCheck, enrich, aiMessage, withRetry } from './ai.js';
@@ -1088,6 +1088,10 @@ export function bindLearn() {
     if (cz && res !== null) {
       const alt = check($('answer').value, cur.c.en);
       if (order[alt] > order[res]) res = alt;
+      clozeAlternatives(cz.blank, cur.c.en).forEach((x) => {
+        const r = check($('answer').value, x);
+        if (order[r] > order[res]) res = r;
+      });
       const a = canon($('answer').value);
       const full = canon(cz.blank + ' ' + cz.after);
       const pre = canon(cz.before + ' ' + cz.blank);
@@ -1097,7 +1101,7 @@ export function bindLearn() {
       $('answer').focus();
       return;
     }
-    pending = { res: res, g: res === 'wrong' ? 'again' : 'know', target: target, input: $('answer').value, mine: $('answer').value, targets: cz ? [cz.blank, cur.c.en] : [target] };
+    pending = { res: res, g: res === 'wrong' ? 'again' : 'know', target: target, input: $('answer').value, mine: $('answer').value, targets: cz ? [cz.blank].concat(clozeAlternatives(cz.blank, cur.c.en), [cur.c.en]) : [target] };
     flipped = true;
     renderLearn();
   });
