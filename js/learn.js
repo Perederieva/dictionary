@@ -945,8 +945,7 @@ export function bindLearn() {
       if (text) {
         const whys = Object.assign({}, c.whys || {});
         whys[whyMemo(p)] = text;
-        const keys = Object.keys(whys);
-        while (keys.length > 20) delete whys[keys.shift()];
+        trimWhys(whys);
         setCardAi(c.id, { whys: whys }).catch(() => {});
       }
     } catch (err) {
@@ -974,8 +973,12 @@ export function bindLearn() {
   });
   $('buildCheck').addEventListener('click', () => {
     if (!build || pending || build.line.length !== build.words.length) return;
-    const right = norm(build.line.map((i) => build.words[i]).join(' ')) === norm(build.words.join(' '));
-    pending = { res: right ? 'exact' : 'wrong', g: right ? 'know' : 'again', target: build.src, mine: build.line.map((i) => build.words[i]).join(' '), build: true };
+    const mineText = build.line.map((i) => build.words[i]).join(' ');
+    const cur = currentCard();
+    const approved = norm(mineText) !== norm(build.words.join(' ')) && !!cur && isApproved(cur.c, mineText, build.src);
+    const right = approved || norm(mineText) === norm(build.words.join(' '));
+    pending = { res: right ? 'exact' : 'wrong', g: right ? 'know' : 'again', target: build.src, mine: mineText, build: true };
+    if (approved) pending.note = 'Зараховано: ШІ вже підтверджував такий порядок слів.';
     flipped = true;
     renderLearn();
   });
@@ -1001,6 +1004,7 @@ export function bindLearn() {
       if (pending !== p) return;
       p.aiText = r.text || (r.ok ? 'Такий порядок слів теж правильний.' : 'ШІ вважає, що такий порядок слів неправильний.');
       if (r.ok) {
+        rememberApproved(cur.c, p.mine, p.target);
         p.res = 'exact';
         p.g = 'know';
         p.note = p.build ? 'ШІ: такий порядок теж правильний. Зараховано.' : 'ШІ: така відповідь теж правильна. Зараховано.';
@@ -1101,7 +1105,10 @@ export function bindLearn() {
       $('answer').focus();
       return;
     }
+    const approved = res !== 'exact' && isApproved(cur.c, $('answer').value, target);
+    if (approved) res = 'exact';
     pending = { res: res, g: res === 'wrong' ? 'again' : 'know', target: target, input: $('answer').value, mine: $('answer').value, targets: cz ? [cz.blank].concat(clozeAlternatives(cz.blank, cur.c.en), [cur.c.en]) : [target] };
+    if (approved) pending.note = 'Зараховано: ШІ вже підтверджував таку відповідь.';
     flipped = true;
     renderLearn();
   });
@@ -1401,6 +1408,29 @@ function exFor(item, c, needCloze) {
   memo[slot] = pick;
   shownEx.set(item, memo);
   return pick;
+}
+
+function trimWhys(whys) {
+  const keys = Object.keys(whys);
+  const oks = keys.filter((k) => k.indexOf('ok|') === 0);
+  const rest = keys.filter((k) => k.indexOf('ok|') !== 0);
+  while (rest.length > 20) delete whys[rest.shift()];
+  while (oks.length > 40) delete whys[oks.shift()];
+}
+
+function okKey(input, target) {
+  return 'ok|' + whyMemo({ input: input, target: target });
+}
+
+function isApproved(c, input, target) {
+  return !!(c.whys && c.whys[okKey(input, target)]);
+}
+
+function rememberApproved(c, input, target) {
+  const whys = Object.assign({}, c.whys || {});
+  whys[okKey(input, target)] = '1';
+  trimWhys(whys);
+  setCardAi(c.id, { whys: whys }).catch(() => {});
 }
 
 function whyMemo(p) {

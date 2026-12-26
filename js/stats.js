@@ -144,7 +144,7 @@ function renderLevels() {
 function renderMistakes() {
   const list = [];
   state.cards.forEach((c) => {
-    Object.keys(c.whys || {}).forEach((k) => list.push({ c: c, k: k, text: c.whys[k] }));
+    Object.keys(c.whys || {}).filter((k) => k.indexOf('ok|') !== 0).forEach((k) => list.push({ c: c, k: k, text: c.whys[k] }));
   });
   const box = $('stMistakes');
   $('stMistakesTitle').textContent = 'Мої помилки' + (list.length ? ': ' + list.length : '');
