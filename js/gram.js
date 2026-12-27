@@ -706,7 +706,7 @@ function renderTopic() {
   ];
 }
 
-const KIND = { e: 'Знайди помилку', o: 'Склади речення', r: 'Перебудуй речення', y: 'Правильно чи ні?' };
+const KIND = { e: 'Знайди помилку', o: 'Склади речення', r: 'Переформулюй речення', y: 'Правильно чи ні?' };
 const bare = (x) => String(x || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:"«»]/g, '').replace(/\s+/g, ' ').trim();
 
 function rightText(q) {
@@ -853,9 +853,10 @@ function renderQuiz() {
   } else if (q.k === 'r') {
     card.append(el('p', { class: 'gq', lang: 'en', text: q.s }));
     const pre = q.p.split('___')[0];
+    if (!a) card.append(el('p', { class: 'gtask', text: 'Скажи те саме по-іншому: у дужках вказано, яку форму використати. Початок відповіді вже є, допиши решту.' }));
     if (a) card.append(el('p', { class: 'gq gpr', lang: 'en' }, '→ ', pre, el('b', { class: 'gfill', text: q.a[0] })));
     else card.append(el('p', { class: 'gq gpr', lang: 'en' }, '→ ', pre, el('span', { class: 'ggap', text: '_____' })));
-    if (!a) kids.push(typeBox('Продовж речення', (v) => answer(rCheck(v, q), v)));
+    if (!a) kids.push(typeBox(pre.trim() ? 'Допиши після «' + pre.trim() + '»' : 'Допиши речення', (v) => answer(rCheck(v, q), v)));
   } else if (q.k === 'y') {
     card.append(el('p', { class: 'gq', lang: 'en', text: q.s }));
     if (a && !q.ok) card.append(el('p', { class: 'gfix', lang: 'en' }, '✓ ', el('b', { text: q.fix })));

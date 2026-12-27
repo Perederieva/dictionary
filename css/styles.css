@@ -848,3 +848,5 @@ body.sheet-open { overflow: hidden; }
 
 .gbox { padding: 0; background: none; border: 0; box-shadow: none; display: flex; flex-direction: column; gap: 10px; }
 .gbox .grule { margin: 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--edge2); border-left: 4px solid var(--accent); border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
+
+.gtask { margin: 0 0 10px; font-size: .875rem; line-height: 1.45; color: var(--muted); }
