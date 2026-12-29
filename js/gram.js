@@ -707,7 +707,7 @@ function renderTopic() {
 }
 
 const KIND = { e: 'Знайди помилку', o: 'Склади речення', r: 'Переформулюй речення', y: 'Правильно чи ні?' };
-const bare = (x) => String(x || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:"«»]/g, '').replace(/\s+/g, ' ').trim();
+const bare = (x) => String(x || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;:"«»…]/g, '').replace(/\s+/g, ' ').trim();
 
 function rightText(q) {
   if (q.k === 'p') return q.o[0];

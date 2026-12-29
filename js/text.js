@@ -2,7 +2,7 @@ export const norm = (s) => String(s || '')
   .toLowerCase()
   .replace(/[’`ʼ]/g, "'")
   .replace(/\([^)]*\)/g, ' ')
-  .replace(/[.,;!?"“”]/g, ' ')
+  .replace(/[.,;!?"“”…]/g, ' ')
   .replace(/\s+/g, ' ')
   .trim();
 
